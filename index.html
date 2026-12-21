@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Expense Ledger">
 <link rel="manifest" href="./manifest.json">
-<title>Home Expense Ledger V5.30</title>
+<title>Home Expense Ledger V5.31</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--soft:#eef2f7;--accent:#111827;--accent2:#243b64}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ input:focus,select:focus{border-color:#7287ad;background:#fff;box-shadow:0 0 0 4
   input,select,.btn{height:47px}
 }
 
-/* V5.30 compact mobile layout */
+/* V5.31 compact mobile layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main{width:100%;max-width:620px;margin:0 auto;padding:12px 10px 24px}
 .card{width:100%;padding:13px;margin-bottom:10px;border-radius:17px}
@@ -86,19 +86,21 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
   .item{gap:6px}.icon{width:32px;height:32px;flex-basis:32px;font-size:15px}
   .right{min-width:64px}.del,.edit{padding:5px;font-size:9px}
 }
-.tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}</style>
+.tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}#printArea{display:none}@media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff}body.printing #printArea{display:block!important}@page{size:A4;margin:10mm}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 <header>
-<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.30</div></div>
+<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.31</div></div>
 </header>
 <div class="tabs"><button class="tab on" id="tExp" type="button">📒 Expenses</button><button class="tab" id="tFat" type="button">👩 Fathima</button></div>
 <main>
 <div id="paneExp">
 <section class="card"><div class="head"><div class="title">Add Expense</div><div class="pill">QUICK ENTRY</div></div>
 <form id="form"><label>Date</label><input id="date" type="date" required><label>Category</label><select id="category"></select><label>Expense</label><input id="expense" placeholder="What did you spend on?" required>
-<label>Amount</label><input id="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="₹ 0" required>
+<label>Amount</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="₹ 0" required>
 <label>Notes <span style="color:#98a2b3">(optional)</span></label><input id="notes" placeholder="Optional note"><div class="grid2"><button class="btn" id="submitBtn">+ Add Expense</button><button class="btn light" id="cancelEdit" type="button" style="display:none">Cancel Edit</button></div></form></section>
 
 <section class="card">
@@ -112,20 +114,19 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
  <button class="btn" id="pdf" type="button">📄 Export PDF</button>
  <div></div>
 </div>
-<div id="report" style="display:none"></div>
 </section>
 
-<section class="card"><div class="report" style="margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;color:var(--muted);font-weight:800">👩 FATHIMA NET THIS MONTH</span><span id="monthFathima" style="font-weight:900;white-space:nowrap">₹0</span></div></section>
+<section class="card"><div class="report" style="margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;color:var(--muted);font-weight:800">📒 EXPENSE THIS MONTH</span><span id="monthExp" style="font-weight:900;font-size:16px;white-space:nowrap">₹0</span></div><div class="report" style="margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;color:var(--muted);font-weight:800">👩 FATHIMA NET THIS MONTH</span><span id="monthFathima" style="font-weight:900;white-space:nowrap">₹0</span></div></section>
 
 <section class="card"><div class="head"><div class="title">📊 Category Summary</div><div class="pill" id="catMonthLbl">This Month</div></div><div id="catSum"></div></section>
 
-<section class="card"><div class="head"><div class="title">Recent Expenses</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="listCount">0</div><div class="pill" id="listTotal">₹0</div></div></div><div id="list"></div></section>
+<section class="card"><div class="head"><div class="title">Recent Expenses</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="listCount">0</div><div class="pill" id="listTotal">₹0</div></div></div><label>Search</label><input id="listSearch" type="search" placeholder="Expense / Category / Notes"><div class="grid2" style="margin-top:2px"><button class="btn light" id="listMonth" type="button">This Month</button><button class="btn light" id="listAll" type="button">All Dates</button></div><div id="list" style="margin-top:6px"></div></section>
 
 <section class="card"><div class="head"><div class="title">💾 Data Safety</div><div class="pill">SAFE BACKUP</div></div>
 <div class="actions"><button class="btn light" id="backup" type="button">Backup JSON</button><button class="btn light" id="restore" type="button">Restore JSON</button></div>
-<div class="actions"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button></div>
-<input id="file" type="file" accept=".json,application/json" hidden><p><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நிரந்தரமாக நீங்கும் (முதலில் Backup file download ஆகும்).</small></p></section>
-<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.30</div></div>
+<div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="actions"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden><p><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
+<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.31</div></div>
 <div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
 <button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
@@ -145,7 +146,7 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
 <section class="card"><div class="head"><div class="title">Add Entry</div></div>
 <form id="fForm"><label>Type</label><select id="fType"><option value="given">💸 Given — நான் கொடுத்தது</option><option value="spent">🛍️ Spent for her — நான் அவருக்காகச் செலவழித்தது</option><option value="taken">↩️ Taken back — நான் வாங்கியது</option></select>
 <label>Date</label><input id="fDate" type="date" required>
-<div class="grid2"><div><label>Amount</label><input id="fAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="₹ 0" required></div><div><label>GPay / Cash</label><select id="fMode"><option>GPay</option><option>Cash</option></select></div></div>
+<div class="grid2"><div><label>Amount</label><input id="fAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="₹ 0" required></div><div><label>GPay / Cash</label><select id="fMode"><option>GPay</option><option>Cash</option></select></div></div>
 <label>Notes <span style="color:#98a2b3">(optional)</span></label><input id="fNotes" placeholder="What for? (optional)">
 <div class="grid2"><button class="btn" id="fSubmit">+ Add Entry</button><button class="btn light" id="fCancel" type="button" style="display:none">Cancel Edit</button></div></form></section>
 
@@ -163,9 +164,15 @@ const fmtDate=s=>{const v=String(s||"");return /^\d{4}-\d{2}-\d{2}$/.test(v)?v.s
 let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(data))data=[]}catch(e){data=[]}
 const today=ld();$("date").value=today;$("to").value=today;$("from").value=ld(new Date(new Date().getFullYear(),new Date().getMonth(),1));
 const emo={"Electronics / Appliances":"🔌","Mother / Family":"👵",Grocery:"🛒","Household / Home Expense":"🏠","Property Tax / House Tax":"🏛️",Vegetables:"🥬",Fuel:"⛽","EB / Electricity":"💡",Water:"💧","Mobile / Recharge":"📱","House Maintenance":"🏠",Medical:"💊",Car:"🚗",Travel:"🚌",Clothing:"👕","Food / Hotel":"🍽️",Other:"📦"};
+let editingId=null;
 const CATS=["Grocery","Vegetables","Food / Hotel","Household / Home Expense","House Maintenance","Electronics / Appliances","EB / Electricity","Water","Mobile / Recharge","Fuel","Car","Travel","Medical","Clothing","Mother / Family","Property Tax / House Tax","Other"];
-const CAT_KW=[["Electronics / Appliances",["invertor","inverter","battery","fan","tv","fridge","mixie","mixer","grinder","washing","ac ","cooler","iron box","light","bulb","appliance","electronic"]],["Mother / Family",["mother","amma","ummah","umma","father","appa","vappa","family","monthly amount"]],["Food / Hotel",["dinner","lunch","breakfast","hotel","tea","coffee","biryani","parotta","snacks","juice","food","bakery"]],["Grocery",["egg","milk","paal","rice","oil","sugar","dhal","dal","atta","grocery","maligai","provision","bread","salt","masala"]],["Vegetables",["vegetable","veg","onion","tomato","potato","greens","fruit"]],["EB / Electricity",["eb","current","electricity","power bill"]],["Water",["water","can water"]],["Mobile / Recharge",["recharge","mobile","jio","airtel","vi ","bsnl","wifi","internet","dth"]],["Fuel",["petrol","diesel","fuel"]],["Car",["car","wagonr","service","tyre","insurance"]],["Travel",["bus","train","auto","taxi","travel","ticket"]],["Medical",["medical","medicine","tablet","doctor","hospital","clinic","scan","lab"]],["Clothing",["dress","shirt","saree","clothes","cloth","chudi","pant"]],["Property Tax / House Tax",["property tax","house tax","tax"]],["House Maintenance",["repair","plumber","paint","electrician","maintenance","cement"]],["Household / Home Expense",["soap","detergent","gas","cylinder","household","broom","vessel"]]];
-const guessCat=(name,notes)=>{const t=" "+String(name||"").toLowerCase()+" "+String(notes||"").toLowerCase()+" ";for(const[c,ks]of CAT_KW)if(ks.some(k=>t.includes(k.length<=3?" "+k.trim()+" ":k)))return c;return "Other"};
+const CAT_KW=[["Electronics / Appliances",["invertor","inverter","battery","fan","tv","fridge","mixie","mixer","grinder","washing","ac ","cooler","iron box","light","bulb","appliance","electronic","ups"]],["Mother / Family",["mother","amma","ummah","umma","father","appa","vappa","family","அம்மா","உம்மா"]],["Food / Hotel",["dinner","lunch","breakfast","hotel","tea","coffee","biryani","parotta","snacks","juice","food","bakery"]],["Grocery",["egg","milk","paal","rice","oil","sugar","dhal","dal","atta","grocery","maligai","provision","bread","salt","masala","பால்","முட்டை","அரிசி","எண்ணெய்","மளிகை"]],["Vegetables",["vegetable","veg","onion","tomato","potato","greens","fruit","காய்கறி"]],["EB / Electricity",["eb","current","electricity","power bill","கரண்ட்"]],["Water",["water","can water"]],["Mobile / Recharge",["recharge","mobile","jio","airtel","vi ","bsnl","wifi","internet","dth"]],["Fuel",["petrol","diesel","fuel","பெட்ரோல்"]],["Car",["car","wagonr","service","tyre","insurance"]],["Travel",["bus","train","auto","taxi","travel","ticket"]],["Medical",["medical","medicine","tablet","doctor","hospital","clinic","scan","lab","மருந்து"]],["Clothing",["dress","shirt","saree","clothes","cloth","chudi","pant"]],["Property Tax / House Tax",["property tax","house tax","tax"]],["House Maintenance",["repair","plumber","paint","electrician","maintenance","cement"]],["Household / Home Expense",["soap","detergent","gas","cylinder","household","broom","vessel"]]];
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const KW_RE=CAT_KW.map(([c,ks])=>[c,ks.map(k=>/[a-z]/.test(k)?new RegExp("(^|[^a-z])"+reEsc(k.trim())+"(s|es)?(?=[^a-z]|$)"):new RegExp(reEsc(k)))]);
+const normName=x=>String(x||"").trim().toLowerCase().replace(/\s+/g," ");
+const guessCat=(name,notes)=>{const n=normName(name);
+ if(n&&typeof data!=="undefined"){const prev=[...data].reverse().find(e=>CATS.includes(e.category)&&normName(e.expense)===n&&e.id!==editingId);if(prev)return prev.category}
+ const t=n+" "+normName(notes);for(const[c,rs]of KW_RE)if(rs.some(r=>r.test(t)))return c;return "Other"};
 const catOf=e=>CATS.includes(e.category)?e.category:guessCat(e.expense,e.notes);
 const catOpts=CATS.map(c=>`<option value="${esc(c)}">${emo[c]||"📦"} ${esc(c)}</option>`).join("");
 $("category").innerHTML=catOpts;$("category").value="Other";
@@ -175,80 +182,48 @@ $("category").addEventListener("change",()=>{catTouched=true});
 $("expense").addEventListener("input",()=>{if(!catTouched)$("category").value=guessCat($("expense").value,"")});
 /* one-time: give old entries a category (no data removed) */
 (function(){let ch=false;data.forEach(e=>{if(!CATS.includes(e.category)){e.category=guessCat(e.expense,e.notes);ch=true}});if(ch)localStorage.setItem(KEY,JSON.stringify(data))})();
-let editingId=null;
 function updateMonthSummary(){
  const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-";
  $("catMonthLbl").textContent=now.toLocaleString("en-IN",{month:"long",year:"numeric"});
  const t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym)).forEach(e=>{const c=catOf(e),n=Number(e.amount||0);t[c]=(t[c]||0)+n;tot+=n});
+ $("monthExp").textContent=money(tot);
  const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]);
  if(!rows.length){$("catSum").innerHTML='<div class="empty">இந்த மாதம் செலவு இல்லை.</div>';return}
  $("catSum").innerHTML=rows.map(([c,n])=>{const pc=tot?Math.round(n*100/tot):0;return `<div style="padding:7px 0;border-bottom:1px solid #edf0f4"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span style="font-weight:800">${emo[c]||"📦"} ${esc(c)}</span><span style="font-weight:850;white-space:nowrap">${money(n)} <span style="color:var(--muted);font-size:11px">${pc}%</span></span></div><div style="height:5px;background:#eef2f7;border-radius:9px;margin-top:5px"><div style="height:5px;width:${pc}%;background:linear-gradient(90deg,#111827,#3b5b91);border-radius:9px"></div></div></div>`}).join("")+`<div style="display:flex;justify-content:space-between;padding-top:9px;font-weight:900"><span>Total</span><span>${money(tot)}</span></div>`;
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render();updateMonthSummary();report()}
-function render(){let t=data.reduce((s,e)=>s+Number(e.amount||0),0);$("listTotal").textContent=money(t);$("listCount").textContent=data.length+(data.length===1?" entry":" entries");let b=$("list");b.innerHTML="";if(!data.length){b.innerHTML='<div class="empty">No expenses yet.</div>';return}[...data].sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).forEach(e=>{let d=document.createElement("div");d.className="item";d.innerHTML=`<div class="icon">${emo[catOf(e)]||"📦"}</div><div class="main"><div class="name">${esc(e.expense)}</div><div class="meta">${esc(fmtDate(e.date))} • ${esc(catOf(e))}${e.notes?" • "+esc(e.notes):""}</div></div><div class="right"><div class="amt">${money(e.amount)}</div><button class="edit" type="button" onclick="editExpense('${e.id}')">✏️ Edit</button><button class="del" type="button" onclick="del('${e.id}')">🗑️ Delete</button></div>`;b.appendChild(d)})}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();updateMonthSummary()}
+let listMode="month",listLimit=50;
+function listRows(){const q=($("listSearch").value||"").trim().toLowerCase(),now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-";
+ return data.filter(e=>listMode==="all"||String(e.date||"").startsWith(ym)).filter(e=>!q||[e.expense,e.notes,catOf(e),fmtDate(e.date)].some(v=>String(v??"").toLowerCase().includes(q))).sort((a,b)=>(String(b.date)+b.id).localeCompare(String(a.date)+a.id))}
+function render(){
+ $("listMonth").classList.toggle("on-btn",listMode==="month");$("listMonth").style.cssText=listMode==="month"?"background:linear-gradient(135deg,#111827,#263a5e);color:#fff":"";$("listAll").style.cssText=listMode==="all"?"background:linear-gradient(135deg,#111827,#263a5e);color:#fff":"";
+ const rows=listRows(),t=rows.reduce((s,e)=>s+Number(e.amount||0),0);$("listTotal").textContent=money(t);$("listCount").textContent=rows.length+(rows.length===1?" entry":" entries");
+ const b=$("list");b.innerHTML="";
+ if(!rows.length){b.innerHTML='<div class="empty">'+(data.length?"தேர்ந்தெடுத்தவற்றில் செலவு இல்லை.":"No expenses yet.")+'</div>';return}
+ rows.slice(0,listLimit).forEach(e=>{let d=document.createElement("div");d.className="item";d.innerHTML=`<div class="icon">${emo[catOf(e)]||"📦"}</div><div class="main"><div class="name">${esc(e.expense)}</div><div class="meta">${esc(fmtDate(e.date))} • ${esc(catOf(e))}${e.notes?" • "+esc(e.notes):""}</div></div><div class="right"><div class="amt">${money(e.amount)}</div><button class="edit" type="button" data-act="edit" data-id="${esc(e.id)}">✏️ Edit</button><button class="del" type="button" data-act="del" data-id="${esc(e.id)}">🗑️ Delete</button></div>`;b.appendChild(d)});
+ if(rows.length>listLimit){const m=document.createElement("button");m.type="button";m.className="btn light";m.textContent="மேலும் காட்டு ("+(rows.length-listLimit)+")";m.onclick=()=>{listLimit+=50;render()};b.appendChild(m)}
+}
+$("list").onclick=ev=>{const t=ev.target.closest&&ev.target.closest("button[data-act]");if(!t)return;const id=String(t.dataset.id);if(t.dataset.act==="edit")editExpense(id);else del(id)};
+$("listSearch").addEventListener("input",()=>{listLimit=50;render()});
+$("listMonth").onclick=()=>{listMode="month";listLimit=50;render()};$("listAll").onclick=()=>{listMode="all";listLimit=50;render()};
 
 $("expense").addEventListener("input",()=>{delete $("expense").dataset.autofilled});
 window.editExpense=id=>{
- const e=data.find(v=>v.id===id); if(!e)return;
+ const e=data.find(v=>String(v.id)===id); if(!e)return;
  editingId=id;
  $("date").value=e.date||""; $("expense").value=e.expense||""; $("amount").value=e.amount??""; $("notes").value=e.notes||""; $("category").value=catOf(e); catTouched=true;
  $("submitBtn").textContent="✓ Update Expense"; $("cancelEdit").style.display="block";
  window.scrollTo({top:0,behavior:"smooth"}); $("expense").focus();
 };
 $("cancelEdit").onclick=()=>{editingId=null;$("form").reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"};
-window.del=id=>{if(confirm("Delete this expense?")){data=data.filter(e=>e.id!==id);if(editingId===id){editingId=null;$("form").reset();$("date").value=ld();$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"}save()}}
-function report(){return;
- const a=$("from").value,b=$("to").value;
- const q=($("reportSearch").value||"").trim().toLowerCase();
- const cat="";
- if(a&&b&&a>b){
-   $("report").innerHTML='<div class="report" style="color:#b42318">From date cannot be after To date.</div>';
-   return;
- }
- const rows=data
-   .filter(e=>(!a||e.date>=a)&&(!b||e.date<=b))
-   
-   .filter(e=>!q||[e.expense,e.notes,e.date].some(v=>String(v??"").toLowerCase().includes(q)))
-   .sort((x,y)=>(y.date+y.id).localeCompare(x.date+x.id));
-
- let o='<div class="report" style="margin-top:12px">';
- if(q||cat){
-   o+='<div style="font-size:11px;color:var(--muted);margin-bottom:8px">Filters: '+(q?'Search “'+esc(q)+'”':'')+(q&&cat?' • ':'')+(cat?esc(cat):'')+'</div>';
- }
- if(!rows.length){
-   o+='<div class="empty">No expenses found for the selected filters.</div>';
- }else{
-   o+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">';
-   o+='<thead><tr style="border-bottom:2px solid var(--line);text-align:left">';
-   o+='<th style="padding:9px 6px">Date</th>';
-   o+='<th style="padding:9px 6px">Expense</th>';
-   o+='<th style="padding:9px 6px;text-align:right">Amount</th>';
-   o+='</tr></thead><tbody>';
-   rows.forEach(e=>{
-     o+='<tr style="border-bottom:1px solid var(--line)">';
-     o+='<td style="padding:9px 6px;white-space:nowrap">'+esc(fmtDate(e.date||""))+'</td>';
-     o+='<td style="padding:9px 6px">'+esc(e.expense||"")+'</td>';
-     o+='<td style="padding:9px 6px;text-align:right;font-weight:800;white-space:nowrap">'+money(e.amount)+'</td>';
-     o+='</tr>';
-   });
-   o+='</tbody></table></div>';
-   const total=rows.reduce((s,e)=>s+Number(e.amount||0),0);
-   o+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:12px;border-top:2px solid var(--line);font-weight:850">';
-   o+='<span>Total Expense</span><span style="font-size:17px">'+money(total)+'</span></div>';
- }
- o+='</div>';
- $("report").innerHTML=o;
-}
-
-window.generateExpenseReport=report;
+window.del=id=>{if(confirm("Delete this expense?")){data=data.filter(e=>String(e.id)!==id);if(editingId===id){editingId=null;$("form").reset();$("date").value=ld();$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"}save()}}
 
 $("form").onsubmit=e=>{
- e.preventDefault();let n=Number($("amount").value);if(!Number.isFinite(n)||n<0)return;
+ e.preventDefault();let n=Number($("amount").value);if(!Number.isFinite(n)||n<=0){alert("Amount 0-க்கு மேல் இருக்க வேண்டும்.");$("amount").focus();return}
  const item={date:$("date").value,category:$("category").value||"Other",expense:$("expense").value.trim(),amount:n,notes:$("notes").value.trim()};
- if(editingId){const i=data.findIndex(v=>v.id===editingId);if(i>=0)data[i]={...data[i],...item};editingId=null;}else{data.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),...item});}
+ if(editingId){const i=data.findIndex(v=>String(v.id)===editingId);if(i>=0)data[i]={...data[i],...item};editingId=null;}else{data.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),...item});}
  save();e.target.reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("expense").focus();
 }
-$("from").addEventListener("change",report);$("to").addEventListener("change",report);$("reportSearch").addEventListener("input",report);
 
 const fmtPDFDate=s=>s?s.split("-").reverse().join("/"):"All";
 $("pdf").onclick=async()=>{
@@ -258,22 +233,32 @@ $("pdf").onclick=async()=>{
  if(a&&b&&a>b){alert("From date cannot be after To date.");return}
  let rows=data.filter(e=>(!a||e.date>=a)&&(!b||e.date<=b)).filter(e=>!cat||catOf(e)===cat).filter(e=>!q||[e.expense,e.notes,e.date,catOf(e)].some(v=>String(v??"").toLowerCase().includes(q))).sort((x,y)=>(x.date+x.id).localeCompare(y.date+y.id));
  if(!rows.length){alert("No expenses found for the selected date range.");return}
- if(!window.jspdf||!window.html2canvas){alert("PDF library is still loading. Please try again.");return}
  const total=rows.reduce((s,e)=>s+Number(e.amount||0),0);
  const moneyPDF=n=>"₹ "+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
  const escPDF=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;");
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111827;padding:34px 34px 40px;box-sizing:border-box;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif;font-size:14px;line-height:1.45;";
  wrap.innerHTML=`
-   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.30</div>
+   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.31</div>
    <div style="font-size:14px;margin-bottom:8px">From: ${fmtPDFDate(a)} &nbsp;&nbsp; To: ${fmtPDFDate(b)}${cat?" &nbsp;&nbsp; Category: "+escPDF(cat):""}</div>
    <div style="font-size:17px;font-weight:800;margin-bottom:22px">Total Expense: ${moneyPDF(total)}</div>
    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif">
     <thead><tr style="background:#14b8a6;color:#fff"><th style="width:105px;padding:10px 8px;text-align:center;border:1px solid #d1d5db">Date</th><th style="width:130px;padding:10px 8px;text-align:left;border:1px solid #d1d5db">Category</th><th style="width:150px;padding:10px 8px;text-align:left;border:1px solid #d1d5db">Expense</th><th style="width:105px;padding:10px 8px;text-align:right;border:1px solid #d1d5db">Amount</th><th style="padding:10px 8px;text-align:left;border:1px solid #d1d5db">Notes</th></tr></thead>
     <tbody>${rows.map(e=>`<tr><td style="padding:9px 8px;border:1px solid #d1d5db;text-align:center;vertical-align:middle">${escPDF(fmtPDFDate(e.date||""))}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(catOf(e))}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(e.expense||"")}</td><td style="padding:9px 8px;border:1px solid #d1d5db;text-align:right;vertical-align:middle;white-space:nowrap">${Number(e.amount||0).toLocaleString("en-IN",{maximumFractionDigits:2})}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(e.notes||"")}</td></tr>`).join("")}</tbody>
    </table>`;
+ const offline=!window.jspdf||!window.html2canvas;
+ if(offline){
+   let pa=$("printArea");if(!pa){pa=document.createElement("div");pa.id="printArea";document.body.appendChild(pa)}
+   pa.innerHTML=wrap.innerHTML;pa.style.fontFamily=wrap.style.fontFamily;
+   alert("Internet இல்லாததால் Print screen திறக்கும்.\n\"Save as PDF\" தேர்ந்தெடுத்து save செய்யுங்கள்.");
+   document.body.classList.add("printing");
+   const done=()=>{document.body.classList.remove("printing");window.removeEventListener("afterprint",done)};
+   window.addEventListener("afterprint",done);setTimeout(()=>{window.print();setTimeout(done,1500)},100);
+   return;
+ }
  document.body.appendChild(wrap);
  try{
+   try{await Promise.race([document.fonts.load('16px "Noto Sans Tamil"','தமிழ்'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
    await document.fonts.ready;
    const canvas=await html2canvas(wrap,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
    const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
@@ -294,25 +279,33 @@ $("pdf").onclick=async()=>{
  }catch(err){console.error(err);alert("PDF உருவாக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.");}
  finally{wrap.remove();}
 };
-$("backup").onclick=()=>{let blob=new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.30",exportedAt:new Date().toISOString(),entries:data,fathima:fdata},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const BKEY="homeExpenseLedgerLastBackup",TKEY="homeExpenseLedgerTrashV1";
+function showBackupInfo(){let t="";try{t=localStorage.getItem(BKEY)||""}catch(e){}
+ $("backupInfo").innerHTML=t?"கடைசி Backup: <b>"+esc(new Date(t).toLocaleString("en-IN"))+"</b>":"⚠️ இதுவரை Backup எடுக்கவில்லை";
+ let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}$("undoDel").style.display=tr?"":"none"}
+function doBackup(){let blob=new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.31",exportedAt:new Date().toISOString(),entries:data,fathima:fdata},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
+$("backup").onclick=doBackup;
 $("restore").onclick=()=>$("file").click();
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
 $("file").onchange=async e=>{
  let f=e.target.files[0]; if(!f)return;
  try{
    let j=JSON.parse(await f.text()), x=Array.isArray(j)?j:j.entries;
    if(!Array.isArray(x))throw 0;
    const map=new Map(data.map(v=>[String(v.id),v]));
-   let added=0,updated=0;
+   let added=0,updated=0,skipped=0;
    x.forEach(v=>{
-     if(!v||v.id==null)return;
+     if(!v||typeof v!=="object"||!Number.isFinite(Number(v.amount))||!/^\d{4}-\d{2}-\d{2}$/.test(String(v.date||""))){skipped++;return}
+     if(v.id==null||v.id==="")v={...v,id:newId()};
      const k=String(v.id);
-     if(map.has(k)){map.set(k,v);updated++}else{map.set(k,v);added++}
+     if(map.has(k))updated++;else added++;
+     map.set(k,{...v,amount:Number(v.amount)});
    });
    data=[...map.values()];data.forEach(e=>{if(e&&!CATS.includes(e.category))e.category=guessCat(e.expense,e.notes)});
-   let fAdded=0;
-   if(!Array.isArray(j)&&Array.isArray(j.fathima)){const fm=new Map(fdata.map(v=>[String(v.id),v]));j.fathima.forEach(v=>{if(!v||v.id==null)return;if(!fm.has(String(v.id)))fAdded++;fm.set(String(v.id),v)});fdata=[...fm.values()];localStorage.setItem(FKEY,JSON.stringify(fdata));frender()}
+   let fAdded=0,fSkipped=0;
+   if(!Array.isArray(j)&&Array.isArray(j.fathima)){const fm=new Map(fdata.map(v=>[String(v.id),v]));j.fathima.forEach(v=>{if(!v||typeof v!=="object"||!Number.isFinite(Number(v.amount))){fSkipped++;return}if(v.id==null||v.id==="")v={...v,id:newId()};if(!fm.has(String(v.id)))fAdded++;fm.set(String(v.id),{...v,amount:Number(v.amount)})});fdata=[...fm.values()];localStorage.setItem(FKEY,JSON.stringify(fdata));frender()}
    save();
-   alert("Backup restored safely.\nAdded: "+added+"\nUpdated: "+updated+(fAdded?"\nFathima entries added: "+fAdded:"")+"\nExisting entries were not deleted.");
+   alert("Backup restored safely.\nAdded: "+added+"\nUpdated: "+updated+(fAdded?"\nFathima entries added: "+fAdded:"")+((skipped+fSkipped)?"\n⚠️ தவறான பதிவுகள் விடப்பட்டன: "+(skipped+fSkipped):"")+"\nExisting entries were not deleted.");
  }catch{alert("Invalid backup file.")} e.target.value="";
 }
 
@@ -377,18 +370,30 @@ $("tExp").onclick=()=>showTab("exp");$("tFat").onclick=()=>showTab("fat");
 $("delAllData").onclick=()=>{
   const n=data.length,fn=fdata.length;
   if(!n&&!fn){alert("நீக்க வேண்டிய data எதுவும் இல்லை.");return}
-  if(!confirm("எல்லா data நிரந்தரமாக நீக்கப்படும்:\n\n• Expense பதிவுகள்: "+n+"\n• Fathima பதிவுகள்: "+fn+"\n\nமுதலில் Backup file download ஆகும். தொடரவா?"))return;
-  try{$("backup").onclick()}catch(e){alert("Backup download ஆகவில்லை. நீக்கம் நிறுத்தப்பட்டது.");return}
-  if(!confirm("இறுதி உறுதி: Backup file download ஆகிவிட்டதா?\nஇப்போது எல்லா data-வையும் நீக்கவா?"))return;
+  if(!confirm("எல்லா data நீக்கப்படும்:\n\n• Expense பதிவுகள்: "+n+"\n• Fathima பதிவுகள்: "+fn+"\n\nமுதலில் Backup file download ஆகும். தொடரவா?"))return;
+  try{doBackup()}catch(e){alert("Backup download ஆகவில்லை. நீக்கம் நிறுத்தப்பட்டது.");return}
+  const w=prompt("உறுதி செய்ய DELETE என்று type செய்யுங்கள்:");
+  if((w||"").trim().toUpperCase()!=="DELETE"){alert("நீக்கம் ரத்து செய்யப்பட்டது.");return}
   try{
+    localStorage.setItem(TKEY,JSON.stringify({at:new Date().toISOString(),entries:data,fathima:fdata}));
     editingId=null;fEditing=null;
     data=[];save();
     fdata=[];fsave();
     try{fReset()}catch(e){}
-    alert("✅ எல்லா data நீக்கப்பட்டது.");
+    showBackupInfo();
+    alert("✅ எல்லா data நீக்கப்பட்டது.\nதவறுதலாக நீக்கியிருந்தால் \"Undo நீக்கம்\" தட்டுங்கள்.");
   }catch(e){alert("நீக்கும்போது பிழை: "+e.message)}
 };
-render();updateMonthSummary();report();frender();
+$("undoDel").onclick=()=>{let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}
+  if(!tr){showBackupInfo();return}
+  if(!confirm("நீக்கிய data திரும்பக் கொண்டு வரவா?\n• Expense: "+(tr.entries||[]).length+"\n• Fathima: "+(tr.fathima||[]).length))return;
+  const m=new Map(data.map(v=>[String(v.id),v]));(tr.entries||[]).forEach(v=>{if(v&&v.id!=null&&!m.has(String(v.id)))m.set(String(v.id),v)});data=[...m.values()];
+  const fm=new Map(fdata.map(v=>[String(v.id),v]));(tr.fathima||[]).forEach(v=>{if(v&&v.id!=null&&!fm.has(String(v.id)))fm.set(String(v.id),v)});fdata=[...fm.values()];
+  save();fsave();localStorage.removeItem(TKEY);showBackupInfo();alert("✅ Data திரும்பக் கொண்டு வரப்பட்டது.")};
+render();updateMonthSummary();frender();showBackupInfo();
+let lastDay=ld();
+function onReturn(){const d=ld();if(d!==lastDay){if(!editingId&&!$("expense").value)$("date").value=d;if(fEditing===null&&!$("fAmount").value)$("fDate").value=d;lastDay=d}render();updateMonthSummary();frender()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)onReturn()});window.addEventListener("focus",onReturn);setInterval(onReturn,60000);
 try{if(sessionStorage.getItem("homeExpTab")==="fat")showTab("fat")}catch(e){}
 if("serviceWorker"in navigator){ navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!window.__swReloaded){ window.__swReloaded=true; window.location.reload(); } }); navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}); }
 </script>
