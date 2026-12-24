@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Expense Ledger">
 <link rel="manifest" href="./manifest.json">
-<title>Home Expense Ledger V5.32</title>
+<title>Home Expense Ledger V5.33</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--soft:#eef2f7;--accent:#111827;--accent2:#243b64}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ input:focus,select:focus{border-color:#7287ad;background:#fff;box-shadow:0 0 0 4
   input,select,.btn{height:47px}
 }
 
-/* V5.32 compact mobile layout */
+/* V5.33 compact mobile layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main{width:100%;max-width:620px;margin:0 auto;padding:12px 10px 24px}
 .card{width:100%;padding:13px;margin-bottom:10px;border-radius:17px}
@@ -93,13 +93,13 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
 </head>
 <body>
 <header>
-<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.32</div></div>
+<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.33</div></div>
 </header>
 <div class="tabs"><button class="tab on" id="tExp" type="button">📒 Expenses</button><button class="tab" id="tFat" type="button">👩 Fathima</button></div>
 <main>
 <div id="paneExp">
 <section class="card"><div class="head"><div class="title">Add Expense</div><div class="pill">QUICK ENTRY</div></div>
-<form id="form"><label>Date</label><input id="date" type="date" required><label>Category</label><select id="category"></select><label>Expense</label><input id="expense" placeholder="What did you spend on?" required>
+<form id="form"><label>Date</label><input id="date" type="date" required><label>Expense</label><input id="expense" placeholder="What did you spend on?" required><label>Category <span id="catHint" style="color:#067647;font-weight:700"></span></label><select id="category"></select>
 <label>Amount</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="₹ 0" required>
 <label>Notes <span style="color:#98a2b3">(optional)</span></label><input id="notes" placeholder="Optional note"><label id="recurWrap" style="display:flex;align-items:center;gap:8px;font-weight:800;margin-top:10px"><input id="recurChk" type="checkbox" style="width:20px;height:20px;flex:0 0 20px"> 🔁 ஒவ்வொரு மாதமும் வரும் செலவு</label><div class="grid2"><button class="btn" id="submitBtn">+ Add Expense</button><button class="btn light" id="cancelEdit" type="button" style="display:none">Cancel Edit</button></div></form></section>
 
@@ -130,7 +130,7 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
 <div class="actions"><button class="btn light" id="backup" type="button">Backup JSON</button><button class="btn light" id="restore" type="button">Restore JSON</button></div>
 <div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="actions"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
 <input id="file" type="file" accept=".json,application/json" hidden><p><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
-<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.32</div></div>
+<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.33</div></div>
 <div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
 <button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
@@ -167,24 +167,24 @@ const KEY="homeExpenseLedgerV1",ld=(d=new Date())=>d.getFullYear()+"-"+String(d.
 const fmtDate=s=>{const v=String(s||"");return /^\d{4}-\d{2}-\d{2}$/.test(v)?v.split("-").reverse().join("/"):v};
 let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(data))data=[]}catch(e){data=[]}
 const today=ld();$("date").value=today;$("to").value=today;$("from").value=ld(new Date(new Date().getFullYear(),new Date().getMonth(),1));
-const emo={"Electronics / Appliances":"🔌","Mother / Family":"👵",Grocery:"🛒","Household / Home Expense":"🏠","Property Tax / House Tax":"🏛️",Vegetables:"🥬",Fuel:"⛽","EB / Electricity":"💡",Water:"💧","Mobile / Recharge":"📱","House Maintenance":"🏠",Medical:"💊",Car:"🚗",Travel:"🚌",Clothing:"👕","Food / Hotel":"🍽️",Other:"📦"};
+const emo={"Meat / Fish":"🍗","Electronics / Appliances":"🔌","Mother / Family":"👵",Grocery:"🛒","Household / Home Expense":"🏠","Property Tax / House Tax":"🏛️",Vegetables:"🥬",Fuel:"⛽","EB / Electricity":"💡",Water:"💧","Mobile / Recharge":"📱","House Maintenance":"🏠",Medical:"💊",Car:"🚗",Travel:"🚌",Clothing:"👕","Food / Hotel":"🍽️",Other:"📦"};
 let editingId=null;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
-const CATS=["Grocery","Vegetables","Food / Hotel","Household / Home Expense","House Maintenance","Electronics / Appliances","EB / Electricity","Water","Mobile / Recharge","Fuel","Car","Travel","Medical","Clothing","Mother / Family","Property Tax / House Tax","Other"];
-const CAT_KW=[["Electronics / Appliances",["invertor","inverter","battery","fan","tv","fridge","mixie","mixer","grinder","washing","ac ","cooler","iron box","light","bulb","appliance","electronic","ups"]],["Mother / Family",["mother","amma","ummah","umma","father","appa","vappa","family","அம்மா","உம்மா"]],["Food / Hotel",["dinner","lunch","breakfast","hotel","tea","coffee","biryani","parotta","snacks","juice","food","bakery"]],["Grocery",["egg","milk","paal","rice","oil","sugar","dhal","dal","atta","grocery","maligai","provision","bread","salt","masala","பால்","முட்டை","அரிசி","எண்ணெய்","மளிகை"]],["Vegetables",["vegetable","veg","onion","tomato","potato","greens","fruit","காய்கறி"]],["EB / Electricity",["eb","current","electricity","power bill","கரண்ட்"]],["Water",["water","can water"]],["Mobile / Recharge",["recharge","mobile","jio","airtel","vi ","bsnl","wifi","internet","dth"]],["Fuel",["petrol","diesel","fuel","பெட்ரோல்"]],["Car",["car","wagonr","service","tyre","insurance"]],["Travel",["bus","train","auto","taxi","travel","ticket"]],["Medical",["medical","medicine","tablet","doctor","hospital","clinic","scan","lab","மருந்து"]],["Clothing",["dress","shirt","saree","clothes","cloth","chudi","pant"]],["Property Tax / House Tax",["property tax","house tax","tax"]],["House Maintenance",["repair","plumber","paint","electrician","maintenance","cement"]],["Household / Home Expense",["soap","detergent","gas","cylinder","household","broom","vessel"]]];
+const CATS=["Grocery","Meat / Fish","Vegetables","Food / Hotel","Household / Home Expense","House Maintenance","Electronics / Appliances","EB / Electricity","Water","Mobile / Recharge","Fuel","Car","Travel","Medical","Clothing","Mother / Family","Property Tax / House Tax","Other"];
+const CAT_KW=[["Meat / Fish",["chicken","mutton","fish","beef","prawn","prawns","crab","meat","kozhi","koli","kozhikari","meen","nandu","eral","கோழி","சிக்கன்","மட்டன்","ஆட்டுக்கறி","மாட்டுக்கறி","மீன்","இறால்","நண்டு","கறிக்கடை"]],["Electronics / Appliances",["invertor","inverter","battery","fan","tv","fridge","mixie","mixer","grinder","washing","ac ","cooler","iron box","light","bulb","appliance","electronic","ups"]],["Mother / Family",["mother","amma","ummah","umma","father","appa","vappa","family","அம்மா","உம்மா"]],["Food / Hotel",["dinner","lunch","breakfast","hotel","tea","coffee","biryani","parotta","snacks","juice","food","bakery","சாப்பாடு","ஹோட்டல்","டீ","காபி","பிரியாணி","புரோட்டா"]],["Grocery",["egg","milk","paal","rice","oil","sugar","dhal","dal","atta","grocery","maligai","provision","bread","salt","masala","பால்","முட்டை","அரிசி","எண்ணெய்","மளிகை","சர்க்கரை","பருப்பு","மாவு","உப்பு","ரொட்டி","டீத்தூள்"]],["Vegetables",["vegetable","veg","onion","tomato","potato","greens","fruit","காய்கறி","வெங்காயம்","தக்காளி","கீரை","பழம்","உருளை"]],["EB / Electricity",["eb","current","electricity","power bill","கரண்ட்","மின்சாரம்"]],["Water",["water","can water","தண்ணீர்"]],["Mobile / Recharge",["recharge","mobile","jio","airtel","vi ","bsnl","wifi","internet","dth","ரீசார்ஜ்"]],["Fuel",["petrol","diesel","fuel","பெட்ரோல்","டீசல்"]],["Car",["car","wagonr","service","tyre","insurance"]],["Travel",["bus","train","auto","taxi","travel","ticket"]],["Medical",["medical","medicine","tablet","doctor","hospital","clinic","scan","lab","மருந்து","மாத்திரை","டாக்டர்","ஆஸ்பத்திரி"]],["Clothing",["dress","shirt","saree","clothes","cloth","chudi","pant","துணி","சட்டை","சேலை"]],["Property Tax / House Tax",["property tax","house tax","tax"]],["House Maintenance",["repair","plumber","paint","electrician","maintenance","cement"]],["Household / Home Expense",["soap","detergent","gas","cylinder","household","broom","vessel","சோப்பு","கேஸ்","சிலிண்டர்"]]];
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const KW_RE=CAT_KW.map(([c,ks])=>[c,ks.map(k=>/[a-z]/.test(k)?new RegExp("(^|[^a-z])"+reEsc(k.trim())+"(s|es)?(?=[^a-z]|$)"):new RegExp(reEsc(k)))]);
 const normName=x=>String(x||"").trim().toLowerCase().replace(/\s+/g," ");
 const guessCat=(name,notes)=>{const n=normName(name);
- if(n&&typeof data!=="undefined"){const prev=[...data].reverse().find(e=>CATS.includes(e.category)&&normName(e.expense)===n&&e.id!==editingId);if(prev)return prev.category}
+ if(n&&typeof data!=="undefined"){const prev=[...data].reverse().find(e=>CATS.includes(e.category)&&e.category!=="Other"&&normName(e.expense)===n&&e.id!==editingId);if(prev)return prev.category}
  const t=n+" "+normName(notes);for(const[c,rs]of KW_RE)if(rs.some(r=>r.test(t)))return c;return "Other"};
 const catOf=e=>CATS.includes(e.category)?e.category:guessCat(e.expense,e.notes);
 const catOpts=CATS.map(c=>`<option value="${esc(c)}">${emo[c]||"📦"} ${esc(c)}</option>`).join("");
 $("category").innerHTML=catOpts;$("category").value="Other";
 $("reportCat").innerHTML='<option value="">All categories</option>'+catOpts;
-let catTouched=false;
-$("category").addEventListener("change",()=>{catTouched=true});
-$("expense").addEventListener("input",()=>{if(!catTouched)$("category").value=guessCat($("expense").value,"")});
+let catTouched=false;$("catHint").textContent="";
+$("category").addEventListener("change",()=>{catTouched=true;$("catHint").textContent=""});
+$("expense").addEventListener("input",()=>{if(catTouched)return;const v=$("expense").value.trim(),c=guessCat(v,"");$("category").value=c;$("catHint").textContent=v?(c==="Other"?"(பொருந்தவில்லை — கையால் தேர்வு செய்யுங்கள்)":"✓ தானாக தேர்வானது"):""});
 /* one-time: give old entries a category (no data removed) */
 (function(){let ch=false;data.forEach(e=>{if(!CATS.includes(e.category)){e.category=guessCat(e.expense,e.notes);ch=true}});if(ch)localStorage.setItem(KEY,JSON.stringify(data))})();
 const ymOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
@@ -257,7 +257,7 @@ window.editExpense=id=>{
  $("submitBtn").textContent="✓ Update Expense"; $("cancelEdit").style.display="block";
  window.scrollTo({top:0,behavior:"smooth"}); $("expense").focus();
 };
-$("cancelEdit").onclick=()=>{$("recurWrap").style.display="flex";editingId=null;$("form").reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"};
+$("cancelEdit").onclick=()=>{$("recurWrap").style.display="flex";editingId=null;$("form").reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"};
 window.del=id=>{if(confirm("Delete this expense?")){data=data.filter(e=>String(e.id)!==id);if(editingId===id){editingId=null;$("recurWrap").style.display="flex";$("form").reset();$("date").value=ld();$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"}save()}}
 
 $("form").onsubmit=e=>{
@@ -266,7 +266,7 @@ $("form").onsubmit=e=>{
  const wasEdit=!!editingId;
  if(editingId){const i=data.findIndex(v=>String(v.id)===editingId);if(i>=0)data[i]={...data[i],...item};editingId=null;}else{data.push({id:newId(),...item});}
  if(!wasEdit&&$("recurChk").checked){const last=data[data.length-1];const rid=newId();rdata.push({id:rid,expense:item.expense,category:item.category,amount:n,notes:item.notes});last.recurId=rid;localStorage.setItem(RKEY,JSON.stringify(rdata))}
- save();e.target.reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("recurWrap").style.display="flex";$("expense").focus();
+ save();e.target.reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("recurWrap").style.display="flex";$("expense").focus();
 }
 
 const fmtPDFDate=s=>s?s.split("-").reverse().join("/"):"All";
@@ -283,7 +283,7 @@ $("pdf").onclick=async()=>{
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111827;padding:34px 34px 40px;box-sizing:border-box;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif;font-size:14px;line-height:1.45;";
  wrap.innerHTML=`
-   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.32</div>
+   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.33</div>
    <div style="font-size:14px;margin-bottom:8px">From: ${fmtPDFDate(a)} &nbsp;&nbsp; To: ${fmtPDFDate(b)}${cat?" &nbsp;&nbsp; Category: "+escPDF(cat):""}</div>
    <div style="font-size:17px;font-weight:800;margin-bottom:22px">Total Expense: ${moneyPDF(total)}</div>
    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif">
@@ -327,7 +327,7 @@ const BKEY="homeExpenseLedgerLastBackup",TKEY="homeExpenseLedgerTrashV1";
 function showBackupInfo(){let t="";try{t=localStorage.getItem(BKEY)||""}catch(e){}
  $("backupInfo").innerHTML=t?"கடைசி Backup: <b>"+esc(new Date(t).toLocaleString("en-IN"))+"</b>":"⚠️ இதுவரை Backup எடுக்கவில்லை";
  let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}$("undoDel").style.display=tr?"":"none"}
-function doBackup(){let blob=new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.32",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
+function doBackup(){let blob=new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.33",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
 $("backup").onclick=doBackup;
 $("restore").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
