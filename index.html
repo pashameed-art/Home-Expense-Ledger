@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Expense Ledger">
 <link rel="manifest" href="./manifest.json">
-<title>Home Expense Ledger V5.42</title>
+<title>Home Expense Ledger V5.43</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--soft:#eef2f7;--accent:#111827;--accent2:#243b64}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ input:focus,select:focus{border-color:#7287ad;background:#fff;box-shadow:0 0 0 4
   input,select,.btn{height:47px}
 }
 
-/* V5.42 compact mobile layout */
+/* V5.43 compact mobile layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main{width:100%;max-width:620px;margin:0 auto;padding:12px 10px 24px}
 .card{width:100%;padding:13px;margin-bottom:10px;border-radius:17px}
@@ -87,7 +87,7 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
   .right{min-width:64px}.del,.edit{padding:5px;font-size:9px}
 }
 .tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}#printArea{display:none}@media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff}body.printing #printArea{display:block!important}@page{size:A4;margin:10mm}}
-/* ===== V5.42 Navy + Gold Premium ===== */
+/* ===== V5.43 Navy + Gold Premium ===== */
 :root{--navy:#0b1730;--navy2:#1c3260;--gold:#c9962e;--gold2:#f3d27a;--goldsoft:#fbf4e2;--ink:#0f1b33;--muted:#6b768a;--line:#e7eaf1}
 body{background:#f3f5f9}
 header{background:radial-gradient(120% 90% at 100% 0%,#2a4478 0%,transparent 55%),linear-gradient(160deg,#081226 0%,#0f1f3f 60%,#17305e 100%);padding:16px 15px 18px;border-radius:0 0 28px 28px;box-shadow:0 14px 30px #0b173033;border-bottom:2px solid #c9962e55}
@@ -136,7 +136,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 </head>
 <body>
 <header>
-<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.42</div></div>
+<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.43</div></div>
 <div class="hero"><div class="heroLbl" id="heroLbl">இந்த மாதம் செலவு</div><div class="heroAmt" id="monthExp">₹0</div>
 <div class="heroStats"><div class="hs"><span>இன்று</span><b id="todayExp">₹0</b></div><div class="hs"><span>👩 Fathima Net</span><b id="monthFathima">₹0</b></div><div class="hs"><span>Entries</span><b id="monthCount">0</b></div></div></div>
 </header>
@@ -213,7 +213,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 <div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="btnrow"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
 <input id="file" type="file" accept=".json,application/json" hidden><p style="font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0"><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
 
-<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.42</div></div>
+<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.43</div></div>
 <div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
 <button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
@@ -222,13 +222,15 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 <script>
 const KEY="homeExpenseLedgerV1",ld=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),$=x=>document.getElementById(x),money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2}),esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fmtDate=s=>{const v=String(s||"");return /^\d{4}-\d{2}-\d{2}$/.test(v)?v.split("-").reverse().join("/"):v};
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){try{syncStore()}catch(x){}
+ alert("⚠️ இந்த மாற்றம் save ஆகவில்லை!\n\nPhone-ல் app-க்கான இடம் நிரம்பியிருக்கலாம். Sale Profit Book-ல் Backup All எடுத்து, தேவையற்ற பழைய data-வை நீக்கிவிட்டு மீண்டும் முயற்சி செய்யுங்கள்.");throw e}}
 let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(data))data=[]}catch(e){data=[]}
 const today=ld();$("date").value=today;$("to").value=today;$("from").value=ld(new Date(new Date().getFullYear(),new Date().getMonth(),1));
 const emo={"Footwear":"👟","Meat / Fish":"🍗","Electronics / Appliances":"🔌","Mother / Family":"👵",Grocery:"🛒","Household / Home Expense":"🏠","Property Tax / House Tax":"🏛️",Vegetables:"🥬",Fuel:"⛽","EB / Electricity":"💡",Water:"💧","Mobile / Recharge":"📱","House Maintenance":"🏠",Medical:"💊",Car:"🚗",Travel:"🚌",Clothing:"👕","Food / Hotel":"🍽️",Other:"📦"};
 let editingId=null;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
 const CATS=["Grocery","Meat / Fish","Vegetables","Food / Hotel","Household / Home Expense","House Maintenance","Electronics / Appliances","EB / Electricity","Water","Mobile / Recharge","Fuel","Car","Travel","Medical","Clothing","Footwear","Mother / Family","Property Tax / House Tax","Other"];
-const CAT_KW=[["Footwear",["chapel","chappal","chappals","chapal","slipper","slippers","shoe","shoes","sandal","sandals","footwear","crocs","bata","paragon","செருப்பு","ஷூ","சப்பல்","சப்பாத்து"]],["Meat / Fish",["chicken","mutton","fish","beef","prawn","prawns","crab","meat","kozhi","koli","kozhikari","meen","nandu","eral","கோழி","சிக்கன்","மட்டன்","ஆட்டுக்கறி","மாட்டுக்கறி","மீன்","இறால்","நண்டு","கறிக்கடை"]],["Electronics / Appliances",["invertor","inverter","battery","fan","tv","fridge","mixie","mixer","grinder","washing","ac ","cooler","iron box","light","bulb","appliance","electronic","ups"]],["Mother / Family",["mother","amma","ummah","umma","father","appa","vappa","family","அம்மா","உம்மா"]],["Food / Hotel",["dinner","lunch","breakfast","hotel","tea","coffee","biryani","parotta","snacks","juice","food","bakery","சாப்பாடு","ஹோட்டல்","டீ","காபி","பிரியாணி","புரோட்டா"]],["Grocery",["egg","milk","paal","rice","oil","sugar","dhal","dal","atta","grocery","maligai","provision","bread","salt","masala","பால்","முட்டை","அரிசி","எண்ணெய்","மளிகை","சர்க்கரை","பருப்பு","மாவு","உப்பு","ரொட்டி","டீத்தூள்"]],["Vegetables",["vegetable","veg","onion","tomato","potato","greens","fruit","காய்கறி","வெங்காயம்","தக்காளி","கீரை","பழம்","உருளை"]],["EB / Electricity",["eb","current","electricity","power bill","கரண்ட்","மின்சாரம்"]],["Water",["water","can water","தண்ணீர்"]],["Mobile / Recharge",["recharge","mobile","jio","airtel","vi ","bsnl","wifi","internet","dth","ரீசார்ஜ்"]],["Fuel",["petrol","diesel","fuel","பெட்ரோல்","டீசல்"]],["Car",["car","wagonr","service","tyre","insurance"]],["Travel",["bus","train","auto","taxi","travel","ticket"]],["Medical",["medical","medicine","tablet","doctor","hospital","clinic","scan","lab","மருந்து","மாத்திரை","டாக்டர்","ஆஸ்பத்திரி"]],["Clothing",["dress","shirt","saree","clothes","cloth","chudi","pant","துணி","சட்டை","சேலை"]],["Property Tax / House Tax",["property tax","house tax","tax"]],["House Maintenance",["repair","plumber","paint","electrician","maintenance","cement"]],["Household / Home Expense",["soap","detergent","gas","cylinder","household","broom","vessel","ariel","surf","surf excel","rin","tide","vim","harpic","lizol","comfort","dettol","colin","odonil","phenyl","liquid","washing powder","dish wash","toilet cleaner","சோப்பு","கேஸ்","சிலிண்டர்","சோப்புத்தூள்","பினாயில்"]]];
+const CAT_KW=[["Fuel",["டீசல்","பெட்ரோல்"]],["Vegetables",["cabbage","முட்டைக்கோஸ்","முட்டைகோஸ்","முட்டை கோஸ்"]],["Food / Hotel",["biryani","biriyani","briyani","பிரியாணி"]],["Grocery",["tea powder","coffee powder","டீத்தூள்","டீ தூள்","காபித்தூள்","காபி தூள்","curd","தயிர்","coconut","தேங்காய்"]],["EB / Electricity",["மின்சார"]],["Medical",["tablet","tablets"]],["Footwear",["chapel","chappal","chappals","chapal","slipper","slippers","shoe","shoes","sandal","sandals","footwear","crocs","bata","paragon","செருப்பு","ஷூ","சப்பல்","சப்பாத்து"]],["Meat / Fish",["chicken","mutton","fish","beef","prawn","prawns","crab","meat","kozhi","koli","kozhikari","meen","nandu","eral","கோழி","சிக்கன்","மட்டன்","ஆட்டுக்கறி","மாட்டுக்கறி","மீன்","இறால்","நண்டு","கறிக்கடை"]],["Electronics / Appliances",["invertor","inverter","battery","fan","tv","fridge","mixie","mixer","grinder","washing","ac ","cooler","iron box","light","bulb","appliance","electronic","ups"]],["Mother / Family",["mother","amma","ummah","umma","father","appa","vappa","family","அம்மா","உம்மா"]],["Food / Hotel",["dinner","lunch","breakfast","hotel","tea","coffee","biryani","parotta","snacks","juice","food","bakery","சாப்பாடு","ஹோட்டல்","டீ","காபி","பிரியாணி","புரோட்டா"]],["Grocery",["egg","milk","paal","rice","oil","sugar","dhal","dal","atta","grocery","maligai","provision","bread","salt","masala","பால்","முட்டை","அரிசி","எண்ணெய்","மளிகை","சர்க்கரை","பருப்பு","மாவு","உப்பு","ரொட்டி","டீத்தூள்"]],["Vegetables",["vegetable","veg","onion","tomato","potato","greens","fruit","காய்கறி","வெங்காயம்","தக்காளி","கீரை","பழம்","உருளை"]],["EB / Electricity",["eb","current","electricity","power bill","கரண்ட்","மின்சாரம்"]],["Water",["water","can water","தண்ணீர்"]],["Mobile / Recharge",["recharge","mobile","jio","airtel","vi ","bsnl","wifi","internet","dth","ரீசார்ஜ்"]],["Fuel",["petrol","diesel","fuel","பெட்ரோல்","டீசல்"]],["Car",["car","wagonr","service","tyre","insurance"]],["Travel",["bus","train","auto","taxi","travel","ticket"]],["Medical",["medical","medicine","tablet","doctor","hospital","clinic","scan","lab","மருந்து","மாத்திரை","டாக்டர்","ஆஸ்பத்திரி"]],["Clothing",["dress","shirt","saree","clothes","cloth","chudi","pant","துணி","சட்டை","சேலை"]],["Property Tax / House Tax",["property tax","house tax","tax"]],["House Maintenance",["repair","plumber","paint","electrician","maintenance","cement"]],["Household / Home Expense",["soap","detergent","gas","cylinder","household","broom","vessel","ariel","surf","surf excel","rin","tide","vim","harpic","lizol","comfort","dettol","colin","odonil","phenyl","liquid","washing powder","dish wash","toilet cleaner","சோப்பு","கேஸ்","சிலிண்டர்","சோப்புத்தூள்","பினாயில்"]]];
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const CKEY="homeExpenseLedgerCatsV1",BUDKEY="homeExpenseLedgerBudgetV1";
 let ccats=[];try{ccats=JSON.parse(localStorage.getItem(CKEY)||"[]");if(!Array.isArray(ccats))ccats=[]}catch(e){ccats=[]}
@@ -255,7 +257,7 @@ let catTouched=false;$("catHint").textContent="";
 $("category").addEventListener("change",()=>{catTouched=true;$("catHint").textContent=""});
 $("expense").addEventListener("input",()=>{if(catTouched)return;const v=$("expense").value.trim(),c=guessCat(v,"");$("category").value=c;$("catHint").textContent=v?(c==="Other"?"(பொருந்தவில்லை — கீழே தேர்வு செய்யுங்கள்)":"✓ தானாக தேர்வானது"):""});
 /* one-time: give old entries a category (no data removed) */
-(function(){let ch=false;data.forEach(e=>{if(!CATS.includes(e.category)){e.category=guessCat(e.expense,e.notes);ch=true}});if(ch)localStorage.setItem(KEY,JSON.stringify(data))})();
+(function(){let ch=false;data.forEach(e=>{if(!CATS.includes(e.category)){e.category=guessCat(e.expense,e.notes);ch=true}});if(ch)put(KEY,data)})();
 const ymOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const TA_M=["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"],TA_MS=["ஜன","பிப்","மார்","ஏப்","மே","ஜூன்","ஜூலை","ஆக","செப்","அக்","நவ","டிச"];
 const ymLabel=(ym,long)=>{const[y,m]=ym.split("-").map(Number);return long?TA_M[m-1]+" "+y:TA_MS[m-1]};
@@ -299,7 +301,7 @@ function updateMonthSummary(){
 /* ===== Monthly (recurring) items ===== */
 const RKEY="homeExpenseLedgerRecurV1";
 let rdata=[];try{rdata=JSON.parse(localStorage.getItem(RKEY)||"[]");if(!Array.isArray(rdata))rdata=[]}catch(e){rdata=[]}
-function rsave(){localStorage.setItem(RKEY,JSON.stringify(rdata));touch();renderRecur()}
+function rsave(){put(RKEY,rdata);touch();renderRecur()}
 function renderRecur(){
  const ym=ymOf(new Date())+"-",b=$("recurList");
  $("recurCard").style.display=rdata.length?"":"none";
@@ -322,7 +324,7 @@ function dateOK(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||""))){alert("தே�
  if(d>t)return confirm("⚠️ "+fmtDate(d)+" — இது எதிர்காலத் தேதி.\nஇன்று: "+fmtDate(t)+"\n\nசரியான தேதியா?");
  const old=new Date();old.setFullYear(old.getFullYear()-1);if(d<ld(old))return confirm("⚠️ "+fmtDate(d)+" — ஒரு வருடத்துக்கு முந்தைய தேதி.\n\nசரியான தேதியா?");return true}
 const CHKEY="homeExpenseLedgerLastChange";function touch(){try{localStorage.setItem(CHKEY,new Date().toISOString())}catch(e){}if(typeof showBackupInfo==="function")try{showBackupInfo()}catch(e){}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));touch();render();updateMonthSummary();renderQuick();try{renderVisits()}catch(e){}}
+function save(){put(KEY,data);touch();render();updateMonthSummary();renderQuick();try{renderVisits()}catch(e){}}
 const LIST_MIN=5;let listMode="month",listLimit=LIST_MIN;
 function listRows(){const q=($("listSearch").value||"").trim().toLowerCase(),now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-";
  return data.filter(e=>listMode==="all"||String(e.date||"").startsWith(ym)).filter(e=>!q||[e.expense,e.notes,catOf(e),fmtDate(e.date)].some(v=>String(v??"").toLowerCase().includes(q))).sort((a,b)=>(String(b.date)+b.id).localeCompare(String(a.date)+a.id))}
@@ -376,10 +378,11 @@ $("form").onsubmit=e=>{
  const item={date:$("date").value,category:$("category").value||"Other",expense:$("expense").value.trim(),amount:n,notes:$("notes").value.trim()};
 if(!dateOK(item.date))return;
  if(n>=10000&&!confirm(money(n)+" — இது சரியான தொகையா?\n\n(பெரிய தொகை என்பதால் ஒருமுறை சரிபார்க்கவும்)")){$("amount").focus();return}
- const wasEdit=!!editingId;
- if(editingId){const i=data.findIndex(v=>String(v.id)===editingId);if(i>=0)data[i]={...data[i],...item};editingId=null;}else{data.push({id:newId(),...item});}
- if(!wasEdit&&$("recurChk").checked){const last=data[data.length-1];const rid=newId();rdata.push({id:rid,expense:item.expense,category:item.category,amount:n,notes:item.notes});last.recurId=rid;localStorage.setItem(RKEY,JSON.stringify(rdata))}
- save();budgetCheck(item.category,item.date);e.target.reset();renderChips();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("recurWrap").style.display="flex";$("expense").focus();
+ const wasEdit=!!editingId,eid=editingId;let newRid=null;
+ if(editingId){const i=data.findIndex(v=>String(v.id)===editingId);if(i>=0)data[i]={...data[i],...item};else data.push({id:eid,...item});editingId=null;}else{data.push({id:newId(),...item});}
+ if(!wasEdit&&$("recurChk").checked){const last=data[data.length-1];const rid=newId();rdata.push({id:rid,expense:item.expense,category:item.category,amount:n,notes:item.notes});last.recurId=rid;newRid=rid;put(RKEY,rdata)}
+ try{save()}catch(err){editingId=eid;if(newRid){rdata=rdata.filter(r=>r.id!==newRid);try{put(RKEY,rdata)}catch(x){}renderRecur()}return}
+ budgetCheck(item.category,item.date);e.target.reset();renderChips();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("recurWrap").style.display="flex";$("expense").focus();
 }
 
 const fmtPDFDate=s=>s?s.split("-").reverse().join("/"):"All";
@@ -396,7 +399,7 @@ $("pdf").onclick=async()=>{
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111827;padding:34px 34px 40px;box-sizing:border-box;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif;font-size:14px;line-height:1.45;";
  wrap.innerHTML=`
-   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.42</div>
+   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.43</div>
    <div style="font-size:14px;margin-bottom:8px">From: ${fmtPDFDate(a)} &nbsp;&nbsp; To: ${fmtPDFDate(b)}${cat?" &nbsp;&nbsp; Category: "+escPDF(cat):""}</div>
    <div style="font-size:17px;font-weight:800;margin-bottom:22px">Total Expense: ${moneyPDF(total)}</div>
    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif">
@@ -445,7 +448,7 @@ function lastBackupInfo(){const own=tsOf(localStorage.getItem(BKEY)),spb=Math.ma
 function showBackupInfo(){const lb=lastBackupInfo();
  $("backupInfo").innerHTML=lb.t?"கடைசி Backup: <b>"+esc(new Date(lb.t).toLocaleString("en-IN"))+"</b> ("+esc(lb.src)+")":"⚠️ இதுவரை Backup எடுக்கவில்லை";
  let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}$("undoDel").style.display=tr?"":"none";}
-function backupBlob(){return new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.42",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata,categories:ccats,budgets},null,2)],{type:"application/json"})}
+function backupBlob(){return new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.43",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata,categories:ccats,budgets},null,2)],{type:"application/json"})}
 function markBackup(){try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
 function doBackup(){const blob=backupBlob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);markBackup()}
 $("backup").onclick=doBackup;
@@ -453,7 +456,7 @@ $("restore").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
  let f=e.target.files[0]; if(!f)return;
  try{
-   let j=JSON.parse(await f.text()), x=Array.isArray(j)?j:j.entries;
+   let j=JSON.parse(await f.text());syncStore();let x=Array.isArray(j)?j:j.entries;
    if(!Array.isArray(x))throw 0;
    const map=new Map(data.map(v=>[String(v.id),v]));
    let added=0,updated=0,skipped=0;
@@ -466,10 +469,10 @@ $("file").onchange=async e=>{
    });
    data=[...map.values()];data.forEach(e=>{if(e&&!CATS.includes(e.category))e.category=guessCat(e.expense,e.notes)});
    let fAdded=0,fSkipped=0;
-   if(!Array.isArray(j)&&Array.isArray(j.fathima)){const fm=new Map(fdata.map(v=>[String(v.id),v]));j.fathima.forEach(v=>{if(!v||typeof v!=="object"||!Number.isFinite(Number(v.amount))){fSkipped++;return}if(v.id==null||v.id==="")v={...v,id:newId()};if(!fm.has(String(v.id)))fAdded++;fm.set(String(v.id),{...v,amount:Number(v.amount)})});fdata=[...fm.values()];localStorage.setItem(FKEY,JSON.stringify(fdata));frender()}
-   if(!Array.isArray(j)&&Array.isArray(j.monthly)){const rm=new Map(rdata.map(v=>[String(v.id),v]));j.monthly.forEach(v=>{if(v&&v.id!=null&&Number(v.amount)>0)rm.set(String(v.id),v)});rdata=[...rm.values()];localStorage.setItem(RKEY,JSON.stringify(rdata))}
-   if(!Array.isArray(j)&&Array.isArray(j.categories)){j.categories.forEach(c=>{if(c&&c.name&&!ccats.some(x=>x.name===c.name))ccats.push({name:String(c.name).slice(0,30),icon:String(c.icon||"🏷️").slice(0,4)})});localStorage.setItem(CKEY,JSON.stringify(ccats));applyCustomCats();rebuildCats()}
-   if(!Array.isArray(j)&&j.budgets&&typeof j.budgets==="object"){Object.entries(j.budgets).forEach(([k,v])=>{if(Number(v)>0)budgets[k]=Number(v)});localStorage.setItem(BUDKEY,JSON.stringify(budgets))}
+   if(!Array.isArray(j)&&Array.isArray(j.fathima)){const fm=new Map(fdata.map(v=>[String(v.id),v]));j.fathima.forEach(v=>{if(!v||typeof v!=="object"||!Number.isFinite(Number(v.amount))){fSkipped++;return}if(v.id==null||v.id==="")v={...v,id:newId()};if(!fm.has(String(v.id)))fAdded++;fm.set(String(v.id),{...v,amount:Number(v.amount)})});fdata=[...fm.values()];put(FKEY,fdata);frender()}
+   if(!Array.isArray(j)&&Array.isArray(j.monthly)){const rm=new Map(rdata.map(v=>[String(v.id),v]));j.monthly.forEach(v=>{if(v&&v.id!=null&&Number(v.amount)>0)rm.set(String(v.id),v)});rdata=[...rm.values()];put(RKEY,rdata)}
+   if(!Array.isArray(j)&&Array.isArray(j.categories)){j.categories.forEach(c=>{if(c&&c.name&&!ccats.some(x=>x.name===c.name))ccats.push({name:String(c.name).slice(0,30),icon:String(c.icon||"🏷️").slice(0,4)})});put(CKEY,ccats);applyCustomCats();rebuildCats()}
+   if(!Array.isArray(j)&&j.budgets&&typeof j.budgets==="object"){Object.entries(j.budgets).forEach(([k,v])=>{if(Number(v)>0)budgets[k]=Number(v)});put(BUDKEY,budgets)}
    save();renderBudget();renderCC();
    alert("Backup restored safely.\nAdded: "+added+"\nUpdated: "+updated+(fAdded?"\nFathima entries added: "+fAdded:"")+((skipped+fSkipped)?"\n⚠️ தவறான பதிவுகள் விடப்பட்டன: "+(skipped+fSkipped):"")+"\nExisting entries were not deleted.");
  }catch{alert("Invalid backup file.")} e.target.value="";
@@ -483,7 +486,7 @@ $("fDate").value=ld();$("fTo").value=ld();$("fFrom").value=ld(new Date(new Date(
 const fType=e=>e.type==="taken"||e.type==="spent"?e.type:"given";
 const FT={given:{ic:"💸",lb:"Given"},spent:{ic:"🛍️",lb:"Spent for her"},taken:{ic:"↩️",lb:"Taken back"}};
 function ftot(a){const o={given:0,spent:0,taken:0};a.forEach(e=>{o[fType(e)]+=Number(e.amount||0)});o.net=Math.round((o.given+o.spent-o.taken)*100)/100;return o}
-function fsave(){localStorage.setItem(FKEY,JSON.stringify(fdata));touch();frender()}
+function fsave(){put(FKEY,fdata);touch();frender()}
 function frows(){const a=$("fFrom").value,b=$("fTo").value,k=$("fT").value||"all";return fdata.filter(e=>(!a||e.date>=a)&&(!b||e.date<=b)&&(k==="all"||fType(e)===k)).sort((x,y)=>(String(y.date)+y.id).localeCompare(String(x.date)+x.id))}
 function frender(){
  const now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-";
@@ -502,7 +505,7 @@ function frender(){
 function fReset(){fEditing=null;$("fForm").reset();$("fDate").value=ld();$("fMode").value="GPay";$("fType").value="given";$("fSubmit").textContent="+ Add Entry";$("fCancel").style.display="none"}
 $("fForm").onsubmit=ev=>{ev.preventDefault();const n=Number($("fAmount").value);if(!Number.isFinite(n)||n<=0)return;if(!dateOK($("fDate").value||ld()))return;
  const item={type:$("fType").value,date:$("fDate").value||ld(),amount:n,mode:$("fMode").value,notes:$("fNotes").value.trim()};
- if(fEditing!==null){const i=fdata.findIndex(v=>String(v.id)===fEditing);if(i>=0)fdata[i]={...fdata[i],...item}}
+ if(fEditing!==null){const i=fdata.findIndex(v=>String(v.id)===fEditing);if(i>=0)fdata[i]={...fdata[i],...item};else fdata.push({id:fEditing,...item})}
  else fdata.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2),...item});
  fsave();fReset()};
 $("fCancel").onclick=fReset;
@@ -556,7 +559,7 @@ $("undoDel").onclick=()=>{let tr=null;try{tr=JSON.parse(localStorage.getItem(TKE
   if(!confirm("நீக்கிய data திரும்பக் கொண்டு வரவா?\n• Expense: "+(tr.entries||[]).length+"\n• Fathima: "+(tr.fathima||[]).length))return;
   const m=new Map(data.map(v=>[String(v.id),v]));(tr.entries||[]).forEach(v=>{if(v&&v.id!=null&&!m.has(String(v.id)))m.set(String(v.id),v)});data=[...m.values()];
   const fm=new Map(fdata.map(v=>[String(v.id),v]));(tr.fathima||[]).forEach(v=>{if(v&&v.id!=null&&!fm.has(String(v.id)))fm.set(String(v.id),v)});fdata=[...fm.values()];
-  const rm=new Map(rdata.map(v=>[String(v.id),v]));(tr.monthly||[]).forEach(v=>{if(v&&v.id!=null&&!rm.has(String(v.id)))rm.set(String(v.id),v)});rdata=[...rm.values()];localStorage.setItem(RKEY,JSON.stringify(rdata));
+  const rm=new Map(rdata.map(v=>[String(v.id),v]));(tr.monthly||[]).forEach(v=>{if(v&&v.id!=null&&!rm.has(String(v.id)))rm.set(String(v.id),v)});rdata=[...rm.values()];put(RKEY,rdata);
   save();fsave();localStorage.removeItem(TKEY);showBackupInfo();alert("✅ Data திரும்பக் கொண்டு வரப்பட்டது.")};
 /* ===== Toast ===== */
 let toastTimer=null;
@@ -572,7 +575,7 @@ function renderBudget(){const row=c=>`<div class="budRow"><span>${emo[c]||"📦"
  $("budList").innerHTML=(set.length?set.map(row).join(""):'<div class="empty" style="padding:10px">இன்னும் Budget வைக்கவில்லை.</div>')+
   `<button type="button" class="btn light" id="budMore" style="margin-top:8px">${budAll?"▲ மூடு":"▼ மற்ற categories ("+rest.length+")"}</button><div id="budRest" style="display:${budAll?"block":"none"}">${rest.map(row).join("")}</div>`;
  $("budMore").onclick=()=>{budAll=!budAll;$("budRest").style.display=budAll?"block":"none";$("budMore").textContent=budAll?"▲ மூடு":"▼ மற்ற categories ("+rest.length+")"}}
-$("budSave").onclick=()=>{const nb={};$("budList").querySelectorAll("input[data-bud]").forEach(i=>{const v=Number(i.value);if(v>0)nb[i.dataset.bud]=Math.round(v)});budgets=nb;localStorage.setItem(BUDKEY,JSON.stringify(budgets));budAll=false;renderBudget();updateMonthSummary();toast("✅ Budget save ஆனது ("+Object.keys(nb).length+" categories)")};
+$("budSave").onclick=()=>{const nb={};$("budList").querySelectorAll("input[data-bud]").forEach(i=>{const v=Number(i.value);if(v>0)nb[i.dataset.bud]=Math.round(v)});budgets=nb;put(BUDKEY,budgets);budAll=false;renderBudget();updateMonthSummary();toast("✅ Budget save ஆனது ("+Object.keys(nb).length+" categories)")};
 /* ===== Custom categories ===== */
 const ICON_SUGG=["🏷️","🎓","📚","🎁","🕌","💇","🧸","🐄","🐔","🏥","🧾","💳","🛵","🔧","🎉","👶","🍼","🧴","🪔","✈️"];
 $("ccIcons").innerHTML=ICON_SUGG.map(i=>`<button type="button" class="chip" data-ic="${i}" style="font-size:18px;padding:6px 10px">${i}</button>`).join("");
@@ -582,17 +585,17 @@ function renderCC(){$("ccPill").textContent=ccats.length+(ccats.length===1?" cus
 $("ccAdd").onclick=()=>{const name=$("ccName").value.trim().replace(/\s+/g," ").slice(0,30),icon=($("ccIcon").value.trim()||"🏷️").slice(0,4);
  if(!name){alert("Category பெயர் கொடுங்கள்.");$("ccName").focus();return}
  if(CATS.some(c=>c.toLowerCase()===name.toLowerCase())){alert("\""+name+"\" ஏற்கனவே உள்ளது.");return}
- ccats.push({name,icon});localStorage.setItem(CKEY,JSON.stringify(ccats));applyCustomCats();rebuildCats();renderBudget();renderCC();
+ ccats.push({name,icon});put(CKEY,ccats);applyCustomCats();rebuildCats();renderBudget();renderCC();
  $("ccName").value="";$("ccIcon").value="";$("ccIcons").querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));toast("✅ "+icon+" "+name+" சேர்க்கப்பட்டது")};
 function editCC(i){const c=ccats[i];if(!c)return;const nn=prompt("Category புதிய பெயர்:",c.name);if(nn===null)return;const name=nn.trim().replace(/\s+/g," ").slice(0,30);if(!name){alert("பெயர் காலியாக இருக்கக்கூடாது.");return}
  if(name.toLowerCase()!==c.name.toLowerCase()&&CATS.some(x=>x.toLowerCase()===name.toLowerCase())){alert("\""+name+"\" ஏற்கனவே உள்ளது.");return}
  const ni=prompt("Icon (emoji):",c.icon||"🏷️");const icon=((ni===null?c.icon:ni.trim())||"🏷️").slice(0,4),old=c.name;
  c.name=name;c.icon=icon;const k=CATS.indexOf(old);if(k>=0)CATS[k]=name;delete emo[old];emo[name]=icon;
- if(old!==name){data.forEach(e=>{if(e.category===old)e.category=name});rdata.forEach(r=>{if(r.category===old)r.category=name});localStorage.setItem(RKEY,JSON.stringify(rdata));if(budgets[old]){budgets[name]=budgets[old];delete budgets[old];localStorage.setItem(BUDKEY,JSON.stringify(budgets))}}
- localStorage.setItem(CKEY,JSON.stringify(ccats));rebuildCats();renderBudget();renderCC();save();toast("✅ "+icon+" "+name+" — மாற்றப்பட்டது")}
+ if(old!==name){data.forEach(e=>{if(e.category===old)e.category=name});rdata.forEach(r=>{if(r.category===old)r.category=name});put(RKEY,rdata);if(budgets[old]){budgets[name]=budgets[old];delete budgets[old];put(BUDKEY,budgets)}}
+ put(CKEY,ccats);rebuildCats();renderBudget();renderCC();save();toast("✅ "+icon+" "+name+" — மாற்றப்பட்டது")}
 $("ccList").onclick=ev=>{const be=ev.target.closest&&ev.target.closest("[data-cce]");if(be){editCC(Number(be.dataset.cce));return}const b=ev.target.closest&&ev.target.closest("[data-cc]");if(!b)return;const c=ccats[Number(b.dataset.cc)];if(!c)return;const n=data.filter(e=>e.category===c.name).length;
  if(!confirm("\""+c.name+"\" category நீக்கவா?"+(n?"\n\nஇதில் உள்ள "+n+" entries தானாக வேறு category-க்கு மாறும் (entries அழியாது).":"")))return;
- ccats=ccats.filter(x=>x!==c);localStorage.setItem(CKEY,JSON.stringify(ccats));const k=CATS.indexOf(c.name);if(k>=0)CATS.splice(k,1);delete emo[c.name];delete budgets[c.name];localStorage.setItem(BUDKEY,JSON.stringify(budgets));
+ ccats=ccats.filter(x=>x!==c);put(CKEY,ccats);const k=CATS.indexOf(c.name);if(k>=0)CATS.splice(k,1);delete emo[c.name];delete budgets[c.name];put(BUDKEY,budgets);
  data.forEach(e=>{if(e.category===c.name)e.category=guessCat(e.expense,e.notes)});rebuildCats();renderBudget();renderCC();save()};
 /* ===== WhatsApp month summary ===== */
 $("catShare").onclick=()=>{const ym=selYM||ymOf(new Date()),t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym+"-")).forEach(e=>{const c=catOf(e),n=Number(e.amount||0);t[c]=(t[c]||0)+n;tot+=n});
@@ -645,10 +648,21 @@ $("visitList").onclick=ev=>{const sh=ev.target.closest&&ev.target.closest("[data
   Object.entries(v.cats).sort((a,b)=>b[1]-a[1]).forEach(([c,n])=>L.push((emo[c]||"📦")+" "+c+": "+money(n)));L.push("","💰 மொத்தம்: "+money(v.total),"📅 நாள் சராசரி: "+money(Math.round(v.avg)));
   const text=L.join("\n");if(navigator.share){navigator.share({text}).catch(()=>{})}else window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");return}
  const b=ev.target.closest&&ev.target.closest("[data-vid]");if(!b)return;visitOpen=visitOpen===b.dataset.vid?"":b.dataset.vid;renderVisits()};
+/* ===== Keep every open window on the same data ===== */
+function syncStore(){const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||d);return Array.isArray(v)===(d==="[]")&&v?v:JSON.parse(d)}catch(e){return null}};
+ let ch=false;const df=(k,cur,d,set)=>{const raw=localStorage.getItem(k)||d;if(raw===JSON.stringify(cur))return false;const v=rd(k,d);if(v===null||JSON.stringify(v)===JSON.stringify(cur))return false;set(v);return ch=true};
+ const old=ccats.map(c=>c&&c.name);
+ const cc=df(CKEY,ccats,"[]",v=>{ccats=v}),bu=df(BUDKEY,budgets,"{}",v=>{budgets=v});
+ if(cc){old.forEach(n=>{const k=CATS.indexOf(n);if(k>=0)CATS.splice(k,1);delete emo[n]});applyCustomCats();rebuildCats()}
+ df(KEY,data,"[]",v=>{data=v});df(FKEY,fdata,"[]",v=>{fdata=v});df(RKEY,rdata,"[]",v=>{rdata=v});
+ if(ch){if(cc||bu)renderBudget();renderCC();render();updateMonthSummary();frender();renderQuick();renderVisits();showBackupInfo()}
+ return ch}
+["click","submit","change"].forEach(t=>document.addEventListener(t,()=>syncStore(),true));
+window.addEventListener("storage",()=>syncStore());window.addEventListener("pageshow",()=>syncStore());
 renderBudget();renderCC();renderVisits();renderQuick();
 render();updateMonthSummary();frender();showBackupInfo();
 let lastDay=ld();
-function onReturn(){const d=ld();if(d!==lastDay){const om=lastDay.slice(0,8)+"01",nm=d.slice(0,8)+"01",mc=om!==nm;
+function onReturn(){syncStore();const d=ld();if(d!==lastDay){const om=lastDay.slice(0,8)+"01",nm=d.slice(0,8)+"01",mc=om!==nm;
   [["from","to"],["fFrom","fTo"]].forEach(([f,t])=>{const tv=$(t).value,fv=$(f).value;if(tv===lastDay){$(t).value=d;if(mc&&fv===om)$(f).value=nm}});
   if(!editingId&&!$("expense").value)$("date").value=d;if(fEditing===null&&!$("fAmount").value)$("fDate").value=d;lastDay=d}render();updateMonthSummary();frender();try{renderVisits();showBackupInfo()}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)onReturn()});window.addEventListener("focus",onReturn);setInterval(onReturn,60000);
