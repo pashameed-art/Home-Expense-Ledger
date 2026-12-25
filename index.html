@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Expense Ledger">
 <link rel="manifest" href="./manifest.json">
-<title>Home Expense Ledger V5.36</title>
+<title>Home Expense Ledger V5.37</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--soft:#eef2f7;--accent:#111827;--accent2:#243b64}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ input:focus,select:focus{border-color:#7287ad;background:#fff;box-shadow:0 0 0 4
   input,select,.btn{height:47px}
 }
 
-/* V5.36 compact mobile layout */
+/* V5.37 compact mobile layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main{width:100%;max-width:620px;margin:0 auto;padding:12px 10px 24px}
 .card{width:100%;padding:13px;margin-bottom:10px;border-radius:17px}
@@ -87,23 +87,59 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
   .right{min-width:64px}.del,.edit{padding:5px;font-size:9px}
 }
 .tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}#printArea{display:none}@media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff}body.printing #printArea{display:block!important}@page{size:A4;margin:10mm}}
+/* ===== V5.37 Navy + Gold Premium ===== */
+:root{--navy:#0b1730;--navy2:#1c3260;--gold:#c9962e;--gold2:#f3d27a;--goldsoft:#fbf4e2;--ink:#0f1b33;--muted:#6b768a;--line:#e7eaf1}
+body{background:#f3f5f9}
+header{background:radial-gradient(120% 90% at 100% 0%,#2a4478 0%,transparent 55%),linear-gradient(160deg,#081226 0%,#0f1f3f 60%,#17305e 100%);padding:16px 15px 18px;border-radius:0 0 28px 28px;box-shadow:0 14px 30px #0b173033;border-bottom:2px solid #c9962e55}
+.brand{font-size:19px;color:#fff}.sub{color:#9fb0cc}
+.version{border-color:#f3d27a66;color:var(--gold2);background:#f3d27a14}
+.hero{margin-top:14px;background:linear-gradient(135deg,#ffffff12,#ffffff05);border:1px solid #f3d27a33;border-radius:20px;padding:14px 14px 12px}
+.heroLbl{font-size:11px;color:#c3cde0;font-weight:800;letter-spacing:.3px}
+.heroAmt{font-size:34px;font-weight:900;color:var(--gold2);letter-spacing:-.6px;margin-top:2px;line-height:1.15}
+.heroStats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.hs{background:#ffffff0f;border:1px solid #ffffff14;border-radius:12px;padding:7px 9px;min-width:0}
+.hs span{display:block;font-size:10px;color:#a9b6cc;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs b{display:block;color:#fff;font-size:14px;font-weight:850;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{position:sticky;top:0;z-index:20;max-width:620px;padding:10px 10px 8px;gap:7px;background:#f3f5f9ee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tab{height:42px;font-size:13px;border-radius:13px;background:#fff;color:var(--navy);border:1px solid var(--line)}
+.tab.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold2);border-color:var(--navy);box-shadow:0 6px 14px #0b173026}
+main{padding-top:4px}
+.card{border:1px solid var(--line);box-shadow:0 6px 18px #0b173010;border-radius:18px}
+.title{color:var(--navy);font-weight:900}
+.pill{background:var(--goldsoft);color:#8a6a1f;border:1px solid #f0e2bd}
+input,select{background:#fbfcfe;border-color:#e2e6ee}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f;background:#fff}
+.btn{background:linear-gradient(135deg,var(--navy),var(--navy2));box-shadow:0 6px 14px #0b17301f}
+.btn.gold{background:linear-gradient(135deg,#f6dc8c,#c9962e);color:var(--navy);box-shadow:0 6px 16px #c9962e40}
+.btn.light{background:#eef1f7;color:var(--navy);box-shadow:none;border:1px solid #e3e7ef}
+.btnrow{display:flex;gap:8px}.btnrow>.btn{flex:1;min-width:0}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #e2e6ee;background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:800;color:#344054;white-space:nowrap;transition:background .15s,color .15s}
+.chip.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold2);border-color:var(--navy);box-shadow:0 4px 10px #0b173026}
+.icon{background:var(--goldsoft);border:1px solid #f2e6c6}
+.amt{color:var(--navy)}
+.item{border-bottom-color:#eef0f5}
+.edit{background:#eef1f7;color:var(--navy)}
+.report{background:#f8f9fc;border-color:#eceff5}
+.empty{font-size:13px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 <header>
-<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.36</div></div>
+<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.37</div></div>
+<div class="hero"><div class="heroLbl" id="heroLbl">இந்த மாதம் செலவு</div><div class="heroAmt" id="monthExp">₹0</div>
+<div class="heroStats"><div class="hs"><span>இன்று</span><b id="todayExp">₹0</b></div><div class="hs"><span>👩 Fathima Net</span><b id="monthFathima">₹0</b></div><div class="hs"><span>Entries</span><b id="monthCount">0</b></div></div></div>
 </header>
-<div class="tabs"><button class="tab on" id="tExp" type="button">📒 Expenses</button><button class="tab" id="tFat" type="button">👩 Fathima</button></div>
+<div class="tabs"><button class="tab on" id="tExp" type="button">📒 Expenses</button><button class="tab" id="tFat" type="button">👩 Fathima</button><button class="tab" id="tMore" type="button">⚙️ More</button></div>
 <main>
 <div id="paneExp">
 <section class="card"><div class="head"><div class="title">Add Expense</div><div class="pill">QUICK ENTRY</div></div>
-<form id="form"><label>Date</label><input id="date" type="date" required><label>Expense</label><input id="expense" placeholder="What did you spend on?" required><label>Category <span id="catHint" style="color:#067647;font-weight:700"></span></label><select id="category"></select>
+<form id="form"><label>Date</label><input id="date" type="date" required><label>Expense</label><input id="expense" placeholder="What did you spend on?" required><label>Category <span id="catHint" style="color:#067647;font-weight:700"></span></label><select id="category" style="display:none"></select><div class="chips" id="catChips"></div>
 <label>Amount</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="₹ 0" required>
-<label>Notes <span style="color:#98a2b3">(optional)</span></label><input id="notes" placeholder="Optional note"><label id="recurWrap" style="display:flex;align-items:center;gap:8px;font-weight:800;margin-top:10px"><input id="recurChk" type="checkbox" style="width:20px;height:20px;flex:0 0 20px"> 🔁 ஒவ்வொரு மாதமும் வரும் செலவு</label><div class="grid2"><button class="btn" id="submitBtn">+ Add Expense</button><button class="btn light" id="cancelEdit" type="button" style="display:none">Cancel Edit</button></div></form></section>
-
-<section class="card"><div class="report" style="margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;color:var(--muted);font-weight:800">📒 EXPENSE THIS MONTH</span><span id="monthExp" style="font-weight:900;font-size:16px;white-space:nowrap">₹0</span></div><div class="report" style="margin:0;display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12px;color:var(--muted);font-weight:800">👩 FATHIMA NET THIS MONTH</span><span id="monthFathima" style="font-weight:900;white-space:nowrap">₹0</span></div></section>
+<label>Notes <span style="color:#98a2b3">(optional)</span></label><input id="notes" placeholder="Optional note"><label id="recurWrap" style="display:flex;align-items:center;gap:8px;font-weight:800;margin-top:10px"><input id="recurChk" type="checkbox" style="width:20px;height:20px;flex:0 0 20px"> 🔁 ஒவ்வொரு மாதமும் வரும் செலவு</label><div class="btnrow"><button class="btn gold" id="submitBtn">+ Add Expense</button><button class="btn light" id="cancelEdit" type="button" style="display:none">Cancel Edit</button></div></form></section>
 
 <section class="card" id="recurCard"><div class="head"><div class="title">🔁 மாதாந்திர செலவுகள்</div><div class="pill" id="recurPill">0</div></div><div id="recurList"></div></section>
 
@@ -111,28 +147,6 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
 
 <section class="card"><div class="head"><div class="title">📊 Category Summary</div><div class="pill" id="catMonthLbl">This Month</div></div><div id="catSum"></div></section>
 
-<section class="card">
-<div class="head"><div class="title">📄 Export PDF</div></div>
-<div class="grid2">
- <div><label>From Date</label><input id="from" type="date"></div>
- <div><label>To Date</label><input id="to" type="date"></div>
-</div>
-<label>Category</label><select id="reportCat"></select><label>Search</label><input id="reportSearch" type="search" placeholder="Expense / Notes">
-<div class="grid2" style="margin-top:0">
- <button class="btn" id="pdf" type="button">📄 Export PDF</button>
- <div></div>
-</div>
-</section>
-
-<section class="card"><div class="head"><div class="title">📈 மாத ஒப்பீடு</div><div class="pill">6 மாதம்</div></div><div id="cmp"></div><div style="font-size:11px;color:var(--muted);margin-top:6px">ஒரு மாதத்தைத் தட்டினால் அதன் Category Summary கீழே வரும்.</div></section>
-
-<section class="card"><div class="head"><div class="title">💾 Data Safety</div><div class="pill">SAFE BACKUP</div></div>
-<div class="actions"><button class="btn light" id="backup" type="button">Backup JSON</button><button class="btn light" id="restore" type="button">Restore JSON</button></div>
-<div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="actions"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
-<input id="file" type="file" accept=".json,application/json" hidden><p><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
-<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.36</div></div>
-<div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
-<button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
 <div id="paneFat" style="display:none">
 <section class="card"><div class="head"><div class="title">👩 Fathima</div><div class="pill" id="fMonthLbl">This Month</div></div>
@@ -152,7 +166,7 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
 <label>Date</label><input id="fDate" type="date" required>
 <div class="grid2"><div><label>Amount</label><input id="fAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="₹ 0" required></div><div><label>GPay / Cash</label><select id="fMode"><option>GPay</option><option>Cash</option></select></div></div>
 <label>Notes <span style="color:#98a2b3">(optional)</span></label><input id="fNotes" placeholder="What for? (optional)">
-<div class="grid2"><button class="btn" id="fSubmit">+ Add Entry</button><button class="btn light" id="fCancel" type="button" style="display:none">Cancel Edit</button></div></form></section>
+<div class="btnrow"><button class="btn gold" id="fSubmit">+ Add Entry</button><button class="btn light" id="fCancel" type="button" style="display:none">Cancel Edit</button></div></form></section>
 
 <section class="card"><div class="head"><div class="title">Fathima Ledger</div><div style="display:flex;gap:6px;align-items:center"><div class="pill" id="fListCount">0</div><div class="pill" id="fListTotal">₹0</div></div></div>
 <div class="grid2"><div><label>From Date</label><input id="fFrom" type="date"></div><div><label>To Date</label><input id="fTo" type="date"></div></div>
@@ -160,6 +174,28 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
 <div class="grid2" style="margin-top:8px"><button class="btn light" id="fMonthBtn" type="button">This Month</button><button class="btn light" id="fAllBtn" type="button">All Dates</button></div>
 <button class="btn" id="fShare" type="button">📤 Share on WhatsApp</button>
 <div id="fList" style="margin-top:6px"></div></section>
+</div>
+<div id="paneMore" style="display:none">
+<section class="card">
+<div class="head"><div class="title">📄 Export PDF</div></div>
+<div class="grid2">
+ <div><label>From Date</label><input id="from" type="date"></div>
+ <div><label>To Date</label><input id="to" type="date"></div>
+</div>
+<label>Category</label><select id="reportCat"></select><label>Search</label><input id="reportSearch" type="search" placeholder="Expense / Notes">
+<button class="btn gold" id="pdf" type="button">📄 Export PDF</button>
+</section>
+
+<section class="card"><div class="head"><div class="title">📈 மாத ஒப்பீடு</div><div class="pill">6 மாதம்</div></div><div id="cmp"></div><div style="font-size:11px;color:var(--muted);margin-top:6px">ஒரு மாதத்தைத் தட்டினால் அதன் Category Summary (Expenses tab) திறக்கும்.</div></section>
+
+<section class="card"><div class="head"><div class="title">💾 Data Safety</div><div class="pill">SAFE BACKUP</div></div>
+<div class="btnrow"><button class="btn light" id="backup" type="button">Backup JSON</button><button class="btn light" id="restore" type="button">Restore JSON</button></div>
+<div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="btnrow"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
+<input id="file" type="file" accept=".json,application/json" hidden><p style="font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0"><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
+
+<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.37</div></div>
+<div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
+<button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
 </main>
 <script>
@@ -180,11 +216,15 @@ const guessCat=(name,notes)=>{const n=normName(name);
  const t=n+" "+normName(notes);for(const[c,rs]of KW_RE)if(rs.some(r=>r.test(t)))return c;return "Other"};
 const catOf=e=>CATS.includes(e.category)?e.category:guessCat(e.expense,e.notes);
 const catOpts=CATS.map(c=>`<option value="${esc(c)}">${emo[c]||"📦"} ${esc(c)}</option>`).join("");
-$("category").innerHTML=catOpts;$("category").value="Other";
+$("category").innerHTML=catOpts;
+function renderChips(){const v=$("category").value,box=$("catChips");box.innerHTML=CATS.map(c=>`<button type="button" class="chip${c===v?" on":""}" data-cat="${esc(c)}">${emo[c]||"📦"} ${esc(c)}</button>`).join("");const on=box.querySelector(".chip.on");if(on)box.scrollLeft=Math.max(0,on.offsetLeft-box.clientWidth/2+on.offsetWidth/2)}
+(function(){const sel=$("category"),d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,"value");Object.defineProperty(sel,"value",{configurable:true,get(){return d.get.call(this)},set(x){d.set.call(this,x);renderChips()}})})();
+$("catChips").onclick=ev=>{const b=ev.target.closest&&ev.target.closest(".chip");if(!b)return;$("category").value=b.dataset.cat;$("category").dispatchEvent(new Event("change"))};
+$("category").value="Other";
 $("reportCat").innerHTML='<option value="">All categories</option>'+catOpts;
 let catTouched=false;$("catHint").textContent="";
 $("category").addEventListener("change",()=>{catTouched=true;$("catHint").textContent=""});
-$("expense").addEventListener("input",()=>{if(catTouched)return;const v=$("expense").value.trim(),c=guessCat(v,"");$("category").value=c;$("catHint").textContent=v?(c==="Other"?"(பொருந்தவில்லை — கையால் தேர்வு செய்யுங்கள்)":"✓ தானாக தேர்வானது"):""});
+$("expense").addEventListener("input",()=>{if(catTouched)return;const v=$("expense").value.trim(),c=guessCat(v,"");$("category").value=c;$("catHint").textContent=v?(c==="Other"?"(பொருந்தவில்லை — கீழே தேர்வு செய்யுங்கள்)":"✓ தானாக தேர்வானது"):""});
 /* one-time: give old entries a category (no data removed) */
 (function(){let ch=false;data.forEach(e=>{if(!CATS.includes(e.category)){e.category=guessCat(e.expense,e.notes);ch=true}});if(ch)localStorage.setItem(KEY,JSON.stringify(data))})();
 const ymOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
@@ -196,23 +236,26 @@ function renderCompare(){
  const tots=months.map(monthTotal),mx=Math.max(...tots,1),sel=selYM||cur;
  let h='<div style="display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:18px">';
  months.forEach((m,i)=>{const t=tots[i],ht=t?Math.max(4,Math.round(t*110/mx)):2,on=m===sel;
-  h+=`<button type="button" data-ym="${m}" style="flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;cursor:pointer"><span style="font-size:9px;font-weight:800;color:${on?"#111827":"#667085"};white-space:nowrap">${t?(t>=1000?"₹"+(Math.round(t/100)/10)+"k":"₹"+Math.round(t)):""}</span><span style="width:100%;max-width:38px;height:${ht}px;border-radius:7px 7px 3px 3px;background:${on?"linear-gradient(180deg,#3b5b91,#111827)":"#cfd8e6"}"></span><span style="font-size:10px;font-weight:${on?900:700};color:${on?"#111827":"#667085"}">${ymLabel(m)}</span></button>`});
+  h+=`<button type="button" data-ym="${m}" style="flex:1;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;cursor:pointer"><span style="font-size:9px;font-weight:800;color:${on?"#111827":"#667085"};white-space:nowrap">${t?(t>=1000?"₹"+(Math.round(t/100)/10)+"k":"₹"+Math.round(t)):""}</span><span style="width:100%;max-width:38px;height:${ht}px;border-radius:7px 7px 3px 3px;background:${on?"linear-gradient(180deg,#f3d27a,#c9962e)":"#d5dbe7"}"></span><span style="font-size:10px;font-weight:${on?900:700};color:${on?"#111827":"#667085"}">${ymLabel(m)}</span></button>`});
  h+='</div>';
  const ci=months.indexOf(cur),c=tots[ci],pv=tots[ci-1];
  if(pv>0){const d=Math.round((c-pv)*100/pv);h+=`<div class="report" style="margin-top:10px;display:flex;justify-content:space-between;gap:8px;font-size:12px"><span style="font-weight:800">கடந்த மாதத்தை விட</span><span style="font-weight:900;color:${d>0?"#b42318":"#067647"}">${d>0?"▲ "+d+"% அதிகம்":d<0?"▼ "+(-d)+"% குறைவு":"சமம்"} (${money(c-pv)})</span></div>`}
  const avgs=tots.slice(0,5).filter(t=>t>0);if(avgs.length){h+=`<div style="font-size:11px;color:var(--muted);margin-top:6px">முந்தைய மாதங்களின் சராசரி: <b>${money(Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length))}</b></div>`}
  $("cmp").innerHTML=h;
 }
-$("cmp").onclick=ev=>{const b=ev.target.closest&&ev.target.closest("button[data-ym]");if(!b)return;const cur=ymOf(new Date());selYM=b.dataset.ym===cur?null:b.dataset.ym;updateMonthSummary()};
+$("cmp").onclick=ev=>{const b=ev.target.closest&&ev.target.closest("button[data-ym]");if(!b)return;const cur=ymOf(new Date());selYM=b.dataset.ym===cur?null:b.dataset.ym;updateMonthSummary();if($("paneMore").style.display!=="none"){showTab("exp");setTimeout(()=>$("catSum").closest(".card").scrollIntoView({behavior:"smooth",block:"start"}),60)}};
 function updateMonthSummary(){
  const cur=ymOf(new Date()),ym=(selYM||cur);
  $("monthExp").textContent=money(monthTotal(cur));
+ $("heroLbl").textContent=ymLabel(cur,true)+" — செலவு";
+ const td=ld();$("todayExp").textContent=money(data.filter(e=>e.date===td).reduce((s,e)=>s+Number(e.amount||0),0));
+ $("monthCount").textContent=String(data.filter(e=>String(e.date||"").startsWith(cur+"-")).length);
  $("catMonthLbl").textContent=ymLabel(ym,true);
  const t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym+"-")).forEach(e=>{const c=catOf(e),n=Number(e.amount||0);t[c]=(t[c]||0)+n;tot+=n});
  renderCompare();renderRecur();
  const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]);
  if(!rows.length){$("catSum").innerHTML='<div class="empty">'+esc(ymLabel(ym,true))+' மாதம் செலவு இல்லை.</div>';return}
- $("catSum").innerHTML=rows.map(([c,n])=>{const pc=tot?Math.round(n*100/tot):0;return `<div style="padding:7px 0;border-bottom:1px solid #edf0f4"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span style="font-weight:800">${emo[c]||"📦"} ${esc(c)}</span><span style="font-weight:850;white-space:nowrap">${money(n)} <span style="color:var(--muted);font-size:11px">${pc}%</span></span></div><div style="height:5px;background:#eef2f7;border-radius:9px;margin-top:5px"><div style="height:5px;width:${pc}%;background:linear-gradient(90deg,#111827,#3b5b91);border-radius:9px"></div></div></div>`}).join("")+`<div style="display:flex;justify-content:space-between;padding-top:9px;font-weight:900"><span>Total</span><span>${money(tot)}</span></div>`;
+ $("catSum").innerHTML=rows.map(([c,n])=>{const pc=tot?Math.round(n*100/tot):0;return `<div style="padding:7px 0;border-bottom:1px solid #edf0f4"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span style="font-weight:800">${emo[c]||"📦"} ${esc(c)}</span><span style="font-weight:850;white-space:nowrap">${money(n)} <span style="color:var(--muted);font-size:11px">${pc}%</span></span></div><div style="height:5px;background:#eef2f7;border-radius:9px;margin-top:5px"><div style="height:5px;width:${pc}%;background:linear-gradient(90deg,#c9962e,#f3d27a);border-radius:9px"></div></div></div>`}).join("")+`<div style="display:flex;justify-content:space-between;padding-top:9px;font-weight:900"><span>Total</span><span>${money(tot)}</span></div>`;
 }
 /* ===== Monthly (recurring) items ===== */
 const RKEY="homeExpenseLedgerRecurV1";
@@ -224,8 +267,8 @@ function renderRecur(){
  if(!rdata.length){b.innerHTML='<div class="empty" style="padding:12px">இன்னும் இல்லை. Expense சேர்க்கும்போது "🔁 ஒவ்வொரு மாதமும்" tick செய்யுங்கள்.</div>';return}
  let pend=0;
  b.innerHTML=rdata.map(r=>{const done=data.find(e=>e.recurId===r.id&&String(e.date||"").startsWith(ym));if(!done)pend++;
-  return `<div class="item"><div class="icon">${emo[r.category]||"📦"}</div><div class="main"><div class="name">${esc(r.expense)}</div><div class="meta">${esc(r.category)}${r.notes?" • "+esc(r.notes):""}</div></div><div class="right"><div class="amt">${money(r.amount)}</div>${done?`<div style="font-size:10px;color:#067647;font-weight:800;margin-top:5px">✅ ${esc(fmtDate(done.date))}</div>`:`<button class="edit" type="button" data-ract="add" data-id="${esc(r.id)}" style="background:#111827;color:#fff">+ இந்த மாதம்</button>`}<button class="del" type="button" data-ract="del" data-id="${esc(r.id)}">🗑️</button></div></div>`}).join("")+
-  (pend>1?`<button class="btn" type="button" data-ract="all">+ எல்லாம் சேர் (${pend})</button>`:"");
+  return `<div class="item"><div class="icon">${emo[r.category]||"📦"}</div><div class="main"><div class="name">${esc(r.expense)}</div><div class="meta">${esc(r.category)}${r.notes?" • "+esc(r.notes):""}</div></div><div class="right"><div class="amt">${money(r.amount)}</div>${done?`<div style="font-size:10px;color:#067647;font-weight:800;margin-top:5px">✅ ${esc(fmtDate(done.date))}</div>`:`<button class="edit" type="button" data-ract="add" data-id="${esc(r.id)}" style="background:linear-gradient(135deg,#f6dc8c,#c9962e);color:#0b1730">+ இந்த மாதம்</button>`}<button class="del" type="button" data-ract="del" data-id="${esc(r.id)}">🗑️</button></div></div>`}).join("")+
+  (pend>1?`<button class="btn gold" type="button" data-ract="all">+ எல்லாம் சேர் (${pend})</button>`:"");
 }
 function addRecurNow(r){const n=Number(r.amount);if(!(n>0))return;data.push({id:newId(),date:ld(),category:r.category,expense:r.expense,amount:n,notes:r.notes||"",recurId:r.id})}
 $("recurList").onclick=ev=>{const t=ev.target.closest&&ev.target.closest("button[data-ract]");if(!t)return;const act=t.dataset.ract,ym=ymOf(new Date())+"-";
@@ -238,7 +281,7 @@ const LIST_MIN=5;let listMode="month",listLimit=LIST_MIN;
 function listRows(){const q=($("listSearch").value||"").trim().toLowerCase(),now=new Date(),ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-";
  return data.filter(e=>listMode==="all"||String(e.date||"").startsWith(ym)).filter(e=>!q||[e.expense,e.notes,catOf(e),fmtDate(e.date)].some(v=>String(v??"").toLowerCase().includes(q))).sort((a,b)=>(String(b.date)+b.id).localeCompare(String(a.date)+a.id))}
 function render(){
- $("listMonth").classList.toggle("on-btn",listMode==="month");$("listMonth").style.cssText=listMode==="month"?"background:linear-gradient(135deg,#111827,#263a5e);color:#fff":"";$("listAll").style.cssText=listMode==="all"?"background:linear-gradient(135deg,#111827,#263a5e);color:#fff":"";
+ $("listMonth").classList.toggle("on-btn",listMode==="month");$("listMonth").style.cssText=listMode==="month"?"background:linear-gradient(135deg,#0b1730,#1c3260);color:#f3d27a;border-color:#0b1730":"";$("listAll").style.cssText=listMode==="all"?"background:linear-gradient(135deg,#0b1730,#1c3260);color:#f3d27a;border-color:#0b1730":"";
  const rows=listRows(),t=rows.reduce((s,e)=>s+Number(e.amount||0),0);$("listTotal").textContent=money(t);$("listCount").textContent=rows.length+(rows.length===1?" entry":" entries");
  const b=$("list");b.innerHTML="";
  if(!rows.length){b.innerHTML='<div class="empty">'+(data.length?"தேர்ந்தெடுத்தவற்றில் செலவு இல்லை.":"No expenses yet.")+'</div>';return}
@@ -258,8 +301,8 @@ window.editExpense=id=>{
  $("submitBtn").textContent="✓ Update Expense"; $("cancelEdit").style.display="block";
  window.scrollTo({top:0,behavior:"smooth"}); $("expense").focus();
 };
-$("cancelEdit").onclick=()=>{$("recurWrap").style.display="flex";editingId=null;$("form").reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"};
-window.del=id=>{if(confirm("Delete this expense?")){data=data.filter(e=>String(e.id)!==id);if(editingId===id){editingId=null;$("recurWrap").style.display="flex";$("form").reset();$("date").value=ld();$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"}save()}}
+$("cancelEdit").onclick=()=>{$("recurWrap").style.display="flex";editingId=null;$("form").reset();renderChips();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"};
+window.del=id=>{if(confirm("Delete this expense?")){data=data.filter(e=>String(e.id)!==id);if(editingId===id){editingId=null;$("recurWrap").style.display="flex";$("form").reset();renderChips();$("date").value=ld();$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none"}save()}}
 
 $("form").onsubmit=e=>{
  e.preventDefault();let n=Number($("amount").value);if(!Number.isFinite(n)||n<=0){alert("Amount 0-க்கு மேல் இருக்க வேண்டும்.");$("amount").focus();return}
@@ -267,7 +310,7 @@ $("form").onsubmit=e=>{
  const wasEdit=!!editingId;
  if(editingId){const i=data.findIndex(v=>String(v.id)===editingId);if(i>=0)data[i]={...data[i],...item};editingId=null;}else{data.push({id:newId(),...item});}
  if(!wasEdit&&$("recurChk").checked){const last=data[data.length-1];const rid=newId();rdata.push({id:rid,expense:item.expense,category:item.category,amount:n,notes:item.notes});last.recurId=rid;localStorage.setItem(RKEY,JSON.stringify(rdata))}
- save();e.target.reset();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("recurWrap").style.display="flex";$("expense").focus();
+ save();e.target.reset();renderChips();$("date").value=ld();$("category").value="Other";catTouched=false;$("catHint").textContent="";$("submitBtn").textContent="+ Add Expense";$("cancelEdit").style.display="none";$("recurWrap").style.display="flex";$("expense").focus();
 }
 
 const fmtPDFDate=s=>s?s.split("-").reverse().join("/"):"All";
@@ -284,7 +327,7 @@ $("pdf").onclick=async()=>{
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111827;padding:34px 34px 40px;box-sizing:border-box;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif;font-size:14px;line-height:1.45;";
  wrap.innerHTML=`
-   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.36</div>
+   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.37</div>
    <div style="font-size:14px;margin-bottom:8px">From: ${fmtPDFDate(a)} &nbsp;&nbsp; To: ${fmtPDFDate(b)}${cat?" &nbsp;&nbsp; Category: "+escPDF(cat):""}</div>
    <div style="font-size:17px;font-weight:800;margin-bottom:22px">Total Expense: ${moneyPDF(total)}</div>
    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif">
@@ -328,7 +371,7 @@ const BKEY="homeExpenseLedgerLastBackup",TKEY="homeExpenseLedgerTrashV1";
 function showBackupInfo(){let t="";try{t=localStorage.getItem(BKEY)||""}catch(e){}
  $("backupInfo").innerHTML=t?"கடைசி Backup: <b>"+esc(new Date(t).toLocaleString("en-IN"))+"</b>":"⚠️ இதுவரை Backup எடுக்கவில்லை";
  let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}$("undoDel").style.display=tr?"":"none"}
-function doBackup(){let blob=new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.36",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
+function doBackup(){let blob=new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.37",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
 $("backup").onclick=doBackup;
 $("restore").onclick=()=>$("file").click();
 $("file").onchange=async e=>{
@@ -407,11 +450,12 @@ async function appRefresh(){
   }catch(e){}
   location.reload();
 }
-function showTab(n){const f=n==="fat";$("paneExp").style.display=f?"none":"";$("paneFat").style.display=f?"":"none";
- $("tExp").classList.toggle("on",!f);$("tFat").classList.toggle("on",f);
+function showTab(n){if(!["exp","fat","more"].includes(n))n="exp";
+ $("paneExp").style.display=n==="exp"?"":"none";$("paneFat").style.display=n==="fat"?"":"none";$("paneMore").style.display=n==="more"?"":"none";
+ $("tExp").classList.toggle("on",n==="exp");$("tFat").classList.toggle("on",n==="fat");$("tMore").classList.toggle("on",n==="more");
  try{sessionStorage.setItem("homeExpTab",n)}catch(e){}
- if(f)frender();window.scrollTo({top:0})}
-$("tExp").onclick=()=>showTab("exp");$("tFat").onclick=()=>showTab("fat");
+ if(n==="fat")frender();window.scrollTo({top:0})}
+$("tExp").onclick=()=>showTab("exp");$("tFat").onclick=()=>showTab("fat");$("tMore").onclick=()=>showTab("more");
 $("delAllData").onclick=()=>{
   const n=data.length,fn=fdata.length;
   if(!n&&!fn&&!rdata.length){alert("நீக்க வேண்டிய data எதுவும் இல்லை.");return}
@@ -440,7 +484,7 @@ render();updateMonthSummary();frender();showBackupInfo();
 let lastDay=ld();
 function onReturn(){const d=ld();if(d!==lastDay){if(!editingId&&!$("expense").value)$("date").value=d;if(fEditing===null&&!$("fAmount").value)$("fDate").value=d;lastDay=d}render();updateMonthSummary();frender()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)onReturn()});window.addEventListener("focus",onReturn);setInterval(onReturn,60000);
-try{if(sessionStorage.getItem("homeExpTab")==="fat")showTab("fat")}catch(e){}
+try{const st=sessionStorage.getItem("homeExpTab");if(st&&st!=="exp")showTab(st)}catch(e){}
 if("serviceWorker"in navigator){ navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!window.__swReloaded){ window.__swReloaded=true; window.location.reload(); } }); navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}); }
 </script>
 </body></html>
