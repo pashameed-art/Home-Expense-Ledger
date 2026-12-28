@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Expense Ledger">
 <link rel="manifest" href="./manifest.json">
-<title>Home Expense Ledger V5.49</title>
+<title>Home Expense Ledger V5.50</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--soft:#eef2f7;--accent:#111827;--accent2:#243b64}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ input:focus,select:focus{border-color:#7287ad;background:#fff;box-shadow:0 0 0 4
   input,select,.btn{height:47px}
 }
 
-/* V5.49 compact mobile layout */
+/* V5.50 compact mobile layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main{width:100%;max-width:620px;margin:0 auto;padding:12px 10px 24px}
 .card{width:100%;padding:13px;margin-bottom:10px;border-radius:17px}
@@ -87,7 +87,7 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
   .right{min-width:64px}.del,.edit{padding:5px;font-size:9px}
 }
 .tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}#printArea{display:none}@media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff}body.printing #printArea{display:block!important}@page{size:A4;margin:10mm}}
-/* ===== V5.49 Navy + Gold Premium ===== */
+/* ===== V5.50 Navy + Gold Premium ===== */
 :root{--navy:#0b1730;--navy2:#1c3260;--gold:#c9962e;--gold2:#f3d27a;--goldsoft:#fbf4e2;--ink:#0f1b33;--muted:#6b768a;--line:#e7eaf1}
 body{background:#f3f5f9}
 header{background:radial-gradient(120% 90% at 100% 0%,#2a4478 0%,transparent 55%),linear-gradient(160deg,#081226 0%,#0f1f3f 60%,#17305e 100%);padding:16px 15px 18px;border-radius:0 0 28px 28px;box-shadow:0 14px 30px #0b173033;border-bottom:2px solid #c9962e55}
@@ -143,7 +143,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 </head>
 <body>
 <header>
-<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.49</div></div>
+<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.50</div></div>
 <div class="hero"><div class="heroLbl" id="heroLbl">இந்த மாதம் செலவு</div><div class="heroAmt" id="monthExp">₹0</div>
 <div class="heroStats"><div class="hs"><span>இன்று</span><b id="todayExp">₹0</b></div><div class="hs"><span>👩 Fathima Net</span><b id="monthFathima">₹0</b></div><div class="hs"><span>Entries</span><b id="monthCount">0</b></div></div></div>
 </header>
@@ -221,7 +221,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 <div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="btnrow"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
 <input id="file" type="file" accept=".json,application/json" hidden><p style="font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0"><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
 
-<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.49</div></div>
+<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.50</div></div>
 <div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
 <button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
@@ -326,7 +326,10 @@ const ymOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const TA_M=["ஜனவரி","பிப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"],TA_MS=["ஜன","பிப்","மார்","ஏப்","மே","ஜூன்","ஜூலை","ஆக","செப்","அக்","நவ","டிச"];
 const ymLabel=(ym,long)=>{const[y,m]=ym.split("-").map(Number);return long?TA_M[m-1]+" "+y:TA_MS[m-1]};
 const pcTxt=(n,tot)=>{if(!tot||!n)return "0%";const p=n*100/tot;return p<1?"<1%":Math.round(p)+"%"};
-const monthTotal=ym=>data.filter(e=>String(e.date||"").startsWith(ym+"-")).reduce((s,e)=>s+Number(e.amount||0),0);
+/* தவறான தொகை (abc, 0, மிகப் பெரியது) உள்ள பதிவு மொத்தத்தில் சேராது. பட்டியலில் ⚠️ ஆகத் தெரியும் */
+function numAmt(e){const n=Number(e&&e.amount);return n>0&&n<=10000000?n:0}
+const amtTxt=e=>Number.isFinite(Number(e.amount))?money(e.amount):'"'+esc(String(e.amount).slice(0,12))+'"';
+const monthTotal=ym=>data.filter(e=>String(e.date||"").startsWith(ym+"-")).reduce((s,e)=>s+numAmt(e),0);
 let selYM=null;
 const shortAmt=t=>{const f=(d,u)=>"₹"+Math.round(t*10/d)/10+u;return t>=9995000?"₹"+Math.round(t*100/1e7)/100+"Cr":t>=99950?f(1e5,"L"):t>=1000?f(1e3,"k"):"₹"+Math.round(t)};
 function renderCompare(){
@@ -346,10 +349,10 @@ function updateMonthSummary(){
  const cur=ymOf(new Date()),ym=(selYM||cur);
  $("monthExp").textContent=money(monthTotal(cur));
  $("heroLbl").textContent=ymLabel(cur,true)+" — செலவு";
- const td=ld();$("todayExp").textContent=money(data.filter(e=>e.date===td).reduce((s,e)=>s+Number(e.amount||0),0));
+ const td=ld();$("todayExp").textContent=money(data.filter(e=>e.date===td).reduce((s,e)=>s+numAmt(e),0));
  $("monthCount").textContent=String(data.filter(e=>String(e.date||"").startsWith(cur+"-")).length);
  $("catMonthLbl").textContent=ymLabel(ym,true);
- const t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym+"-")).forEach(e=>{const c=catOf(e),n=Number(e.amount||0);t[c]=(t[c]||0)+n;tot+=n});
+ const t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym+"-")).forEach(e=>{const c=catOf(e),n=numAmt(e);t[c]=(t[c]||0)+n;tot+=n});
  renderCompare();renderRecur();
  const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]);
  $("catShare").style.display=rows.length?"":"none";
@@ -379,9 +382,9 @@ function renderRecur(){
 }
 function addRecurNow(r){const n=Number(r.amount);if(!(n>0))return;data.push({id:newId(),date:ld(),category:r.category,expense:r.expense,amount:n,notes:r.notes||"",recurId:r.id})}
 $("recurList").onclick=ev=>{const t=ev.target.closest&&ev.target.closest("button[data-ract]");if(!t)return;const act=t.dataset.ract,ym=ymOf(new Date())+"-";
- if(act==="all"){const p=rdata.filter(r=>!data.some(e=>e.recurId===r.id&&String(e.date||"").startsWith(ym)));if(!p.length)return;if(!confirm(p.length+" மாதாந்திர செலவுகள் இன்றைய தேதியில் சேர்க்கவா?\nமொத்தம்: "+money(p.reduce((s,r)=>s+Number(r.amount||0),0))))return;p.forEach(addRecurNow);save();return}
+ if(act==="all"){const p=rdata.filter(r=>!data.some(e=>e.recurId===r.id&&String(e.date||"").startsWith(ym)));if(!p.length)return;if(!confirm(p.length+" மாதாந்திர செலவுகள் இன்றைய தேதியில் சேர்க்கவா?\nமொத்தம்: "+money(p.reduce((s,r)=>s+Number(r.amount||0),0))))return;p.forEach(addRecurNow);save();recurBudget(p);return}
  const r=rdata.find(v=>String(v.id)===String(t.dataset.id));if(!r)return;
- if(act==="add"){if(!confirm(r.expense+" — "+money(r.amount)+"\nஇன்றைய தேதியில் சேர்க்கவா?"))return;addRecurNow(r);save()}
+ if(act==="add"){if(!confirm(r.expense+" — "+money(r.amount)+"\nஇன்றைய தேதியில் சேர்க்கவா?"))return;addRecurNow(r);save();recurBudget([r])}
  else if(act==="edit"){const a=prompt("\""+r.expense+"\" — புதிய மாதத் தொகை (₹):",String(r.amount));if(a===null)return;const n=amtOf(String(a).replace(/[₹,\s]/g,""));if(!(n>0)){alert("சரியான தொகை கொடுங்கள்.");return}
   const nm=prompt("பெயர் (மாற்ற வேண்டாம் என்றால் அப்படியே OK):",r.expense);if(nm!==null&&nm.trim())r.expense=nm.trim().slice(0,60);r.amount=n;rsave();toast("✅ மாதாந்திர item மாற்றப்பட்டது (இனி வரும் மாதங்களுக்கு)")}
  else if(act==="del"){if(confirm("\""+r.expense+"\" மாதாந்திர பட்டியலிலிருந்து நீக்கவா?\n(ஏற்கனவே சேர்த்த செலவுகள் அழியாது)")){rdata=rdata.filter(v=>v!==r);rsave()}}};
@@ -404,16 +407,16 @@ function listRows(){const q=($("listSearch").value||"").trim().toLowerCase(),now
  return data.filter(e=>listMode==="bad"?isBad(e):listMode==="all"||String(e.date||"").startsWith(ym)).filter(e=>!q||[e.expense,e.notes,catOf(e),fmtDate(e.date)].some(v=>String(v??"").toLowerCase().includes(q))).sort((a,b)=>(String(b.date)+b.id).localeCompare(String(a.date)+a.id))}
 function render(){
  $("listMonth").classList.toggle("on-btn",listMode==="month");$("listMonth").style.cssText=listMode==="month"?"background:linear-gradient(135deg,#0b1730,#1c3260);color:#f3d27a;border-color:#0b1730":"";$("listAll").style.cssText=listMode==="all"?"background:linear-gradient(135deg,#0b1730,#1c3260);color:#f3d27a;border-color:#0b1730":"";
- const rows=listRows(),t=rows.reduce((s,e)=>s+Number(e.amount||0),0);$("listTotal").textContent=money(t);$("listCount").textContent=rows.length+(rows.length===1?" entry":" entries");
+ const rows=listRows(),t=rows.reduce((s,e)=>s+numAmt(e),0);$("listTotal").textContent=money(t);$("listCount").textContent=rows.length+(rows.length===1?" entry":" entries");
  const td=ld(),fut=rows.filter(e=>String(e.date)>td),nb=data.filter(isBad).length,note=[];
  if(listMode==="all")note.push("இது எல்லாத் தேதிகளின் மொத்தம். மேலே header-ல் உள்ளது இந்த மாதம் மட்டும்.");
  if(listMode==="bad")note.push("தவறான தொகை / தேதி உள்ளவை. ✏️ Edit-ல் சரி செய்யுங்கள் அல்லது நீக்குங்கள்.");
- else if(fut.length)note.push("🗓️ இதில் "+fut.length+" எதிர்காலத் தேதி entry: "+esc(money(fut.reduce((s,e)=>s+Number(e.amount||0),0)))+".");
+ else if(fut.length)note.push("🗓️ இதில் "+fut.length+" எதிர்காலத் தேதி entry: "+esc(money(fut.reduce((s,e)=>s+numAmt(e),0)))+".");
  if(nb&&listMode!=="bad")note.push('<span class="badTag">⚠️ தவறான தொகை / தேதி: '+nb+' entry</span><br><button type="button" id="showBad">காட்டு</button>');
  $("listNote").innerHTML=note.map(x=>"<div>"+x+"</div>").join("");$("listNote").style.display=note.length?"":"none";if($("showBad"))$("showBad").onclick=()=>{listMode="bad";$("listSearch").value="";listLimit=LIST_MIN;render()};
  const b=$("list");b.innerHTML="";
  if(!rows.length){b.innerHTML='<div class="empty">'+(data.length?"தேர்ந்தெடுத்தவற்றில் செலவு இல்லை.":"No expenses yet.")+'</div>';return}
- rows.slice(0,listLimit).forEach(e=>{let d=document.createElement("div");d.className="item";d.innerHTML=`<div class="icon">${emo[catOf(e)]||"📦"}</div><div class="main"><div class="name">${esc(e.expense)}</div><div class="meta">${isBad(e)?'<span class="badTag">⚠️ சரிபார்க்க</span> • ':e.date>td?"🗓️ ":""}${esc(fmtDate(e.date))} • ${esc(catOf(e))}${e.notes?" • "+esc(e.notes):""}</div></div><div class="right"><div class="amt">${money(e.amount)}</div><button class="edit" type="button" data-act="edit" data-id="${esc(e.id)}" aria-label="Edit" title="Edit">✏️</button><button class="del" type="button" data-act="del" data-id="${esc(e.id)}" aria-label="Delete" title="Delete">🗑️</button></div>`;b.appendChild(d)});
+ rows.slice(0,listLimit).forEach(e=>{let d=document.createElement("div");d.className="item";d.innerHTML=`<div class="icon">${emo[catOf(e)]||"📦"}</div><div class="main"><div class="name">${esc(e.expense)}</div><div class="meta">${isBad(e)?'<span class="badTag">⚠️ சரிபார்க்க</span> • ':e.date>td?"🗓️ ":""}${esc(fmtDate(e.date))} • ${esc(catOf(e))}${e.notes?" • "+esc(e.notes):""}</div></div><div class="right"><div class="amt">${amtTxt(e)}</div><button class="edit" type="button" data-act="edit" data-id="${esc(e.id)}" aria-label="Edit" title="Edit">✏️</button><button class="del" type="button" data-act="del" data-id="${esc(e.id)}" aria-label="Delete" title="Delete">🗑️</button></div>`;b.appendChild(d)});
  if(rows.length>listLimit){const m=document.createElement("button");m.type="button";m.className="btn light";m.textContent="▼ மீதி "+(rows.length-listLimit)+" காட்டு";m.onclick=()=>{listLimit=Infinity;render()};b.appendChild(m)}
  else if(rows.length>LIST_MIN&&listLimit>LIST_MIN){const m=document.createElement("button");m.type="button";m.className="btn light";m.textContent="▲ சுருக்கு (கடைசி 5 மட்டும்)";m.onclick=()=>{listLimit=LIST_MIN;render();$("list").scrollIntoView({behavior:"smooth",block:"start"})};b.appendChild(m)}
 }
@@ -475,18 +478,18 @@ $("pdf").onclick=async()=>{
  if(a&&b&&a>b){if(!askSwap("from","to"))return;a=$("from").value;b=$("to").value}
  let rows=data.filter(e=>(!a||e.date>=a)&&(!b||e.date<=b)).filter(e=>!cat||catOf(e)===cat).filter(e=>!q||[e.expense,e.notes,e.date,catOf(e)].some(v=>String(v??"").toLowerCase().includes(q))).sort((x,y)=>(x.date+x.id).localeCompare(y.date+y.id));
  if(!rows.length){alert("இந்தத் தேதிகளில் செலவு எதுவும் இல்லை.");return}
- const total=rows.reduce((s,e)=>s+Number(e.amount||0),0);
+ const total=rows.reduce((s,e)=>s+numAmt(e),0);
  const moneyPDF=n=>"₹ "+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
  const escPDF=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;");
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111827;padding:34px 34px 40px;box-sizing:border-box;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif;font-size:14px;line-height:1.45;";
  wrap.innerHTML=`
-   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.49</div>
+   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.50</div>
    <div style="font-size:14px;margin-bottom:8px">From: ${fmtPDFDate(a)} &nbsp;&nbsp; To: ${fmtPDFDate(b)}${cat?" &nbsp;&nbsp; Category: "+escPDF(cat):""}</div>
    <div style="font-size:17px;font-weight:800;margin-bottom:22px">Total Expense: ${moneyPDF(total)}</div>
    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif">
     <thead><tr style="background:#0b1730;color:#f3d27a"><th style="width:105px;padding:10px 8px;text-align:center;border:1px solid #d1d5db">Date</th><th style="width:130px;padding:10px 8px;text-align:left;border:1px solid #d1d5db">Category</th><th style="width:150px;padding:10px 8px;text-align:left;border:1px solid #d1d5db">Expense</th><th style="width:105px;padding:10px 8px;text-align:right;border:1px solid #d1d5db">Amount</th><th style="padding:10px 8px;text-align:left;border:1px solid #d1d5db">Notes</th></tr></thead>
-    <tbody>${rows.map(e=>`<tr><td style="padding:9px 8px;border:1px solid #d1d5db;text-align:center;vertical-align:middle">${escPDF(fmtPDFDate(e.date||""))}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(catOf(e))}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(e.expense||"")}</td><td style="padding:9px 8px;border:1px solid #d1d5db;text-align:right;vertical-align:middle;white-space:nowrap">${Number(e.amount||0).toLocaleString("en-IN",{maximumFractionDigits:2})}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(e.notes||"")}</td></tr>`).join("")}</tbody>
+    <tbody>${rows.map(e=>`<tr><td style="padding:9px 8px;border:1px solid #d1d5db;text-align:center;vertical-align:middle">${escPDF(fmtPDFDate(e.date||""))}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(catOf(e))}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(e.expense||"")}</td><td style="padding:9px 8px;border:1px solid #d1d5db;text-align:right;vertical-align:middle;white-space:nowrap">${numAmt(e).toLocaleString("en-IN",{maximumFractionDigits:2})}</td><td style="padding:9px 8px;border:1px solid #d1d5db;vertical-align:middle">${escPDF(e.notes||"")}</td></tr>`).join("")}</tbody>
    </table>`;
  await outputPDF(wrap,"Home-Expense-Report.pdf");
 };
@@ -530,7 +533,7 @@ function lastBackupInfo(){const own=tsOf(localStorage.getItem(BKEY)),spb=Math.ma
 function showBackupInfo(){const lb=lastBackupInfo();
  $("backupInfo").innerHTML=lb.t?"கடைசி Backup: <b>"+esc(new Date(lb.t).toLocaleString("en-IN"))+"</b> ("+esc(lb.src)+")":"⚠️ இதுவரை Backup எடுக்கவில்லை";
  let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}$("undoDel").style.display=tr?"":"none";}
-function backupBlob(){return new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.49",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata,categories:ccats,budgets},null,2)],{type:"application/json"})}
+function backupBlob(){return new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.50",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata,categories:ccats,budgets},null,2)],{type:"application/json"})}
 function markBackup(){try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
 function doBackup(){const blob=backupBlob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);markBackup()}
 $("backup").onclick=()=>{if(DG.okBackup())doBackup()};
@@ -568,7 +571,7 @@ let fEditing=null;
 $("fDate").value=ld();$("fTo").value=ld();$("fFrom").value=ld(new Date(new Date().getFullYear(),new Date().getMonth(),1));
 const fType=e=>e.type==="taken"||e.type==="spent"?e.type:"given";
 const FT={given:{ic:"💸",lb:"Given"},spent:{ic:"🛍️",lb:"Spent for her"},taken:{ic:"↩️",lb:"Taken back"}};
-function ftot(a){const o={given:0,spent:0,taken:0};a.forEach(e=>{o[fType(e)]+=Number(e.amount||0)});o.net=Math.round((o.given+o.spent-o.taken)*100)/100;return o}
+function ftot(a){const o={given:0,spent:0,taken:0};a.forEach(e=>{o[fType(e)]+=numAmt(e)});o.net=Math.round((o.given+o.spent-o.taken)*100)/100;return o}
 function fsave(){put(FKEY,fdata);touch();frender()}
 function frows(){let a=$("fFrom").value,b=$("fTo").value;if(a&&b&&a>b)[a,b]=[b,a];const k=$("fT").value||"all";return fdata.filter(e=>(!a||e.date>=a)&&(!b||e.date<=b)&&(k==="all"||fType(e)===k)).sort((x,y)=>(String(y.date)+y.id).localeCompare(String(x.date)+x.id))}
 /* From தேதி To-க்குப் பிறகு இருந்தால் */
@@ -591,7 +594,7 @@ function frender(){
  const b=$("fList");b.innerHTML="";
  if(!rows.length){b.innerHTML='<div class="empty">Nothing in the selected dates.</div>';return}
  rows.forEach(e=>{const ty=fType(e),d=document.createElement("div");d.className="item";
-  d.innerHTML=`<div class="icon">${FT[ty].ic}</div><div class="main"><div class="name">${FT[ty].lb} • ${esc(e.mode||"GPay")}</div><div class="meta">${isBad(e)?'<span class="badTag">⚠️ சரிபார்க்க</span> • ':""}${esc(fmtDate(e.date))}${e.notes?" • "+esc(e.notes):""}</div></div><div class="right"><div class="amt">${ty==="taken"?"−":"+"}${money(e.amount)}</div><button class="edit" type="button" data-act="edit" data-id="${esc(e.id)}" aria-label="Edit" title="Edit">✏️</button><button class="del" type="button" data-act="del" data-id="${esc(e.id)}" aria-label="Delete" title="Delete">🗑️</button></div>`;
+  d.innerHTML=`<div class="icon">${FT[ty].ic}</div><div class="main"><div class="name">${FT[ty].lb} • ${esc(e.mode||"GPay")}</div><div class="meta">${isBad(e)?'<span class="badTag">⚠️ சரிபார்க்க</span> • ':""}${esc(fmtDate(e.date))}${e.notes?" • "+esc(e.notes):""}</div></div><div class="right"><div class="amt">${ty==="taken"?"−":"+"}${amtTxt(e)}</div><button class="edit" type="button" data-act="edit" data-id="${esc(e.id)}" aria-label="Edit" title="Edit">✏️</button><button class="del" type="button" data-act="del" data-id="${esc(e.id)}" aria-label="Delete" title="Delete">🗑️</button></div>`;
   b.appendChild(d)})
 }
 function fReset(){fEditing=null;$("fForm").reset();$("fDate").value=ld();$("fMode").value="GPay";$("fType").value="given";$("fSubmit").textContent="+ Add Entry";$("fCancel").style.display="none"}
@@ -660,9 +663,11 @@ let toastTimer=null;
 function toast(msg,actLabel,actFn,ms){const t=$("toast");$("toastMsg").textContent=msg;const b=$("toastAct");if(actLabel){b.textContent=actLabel;b.style.display="";b.onclick=()=>{t.style.display="none";clearTimeout(toastTimer);actFn&&actFn()}}else{b.style.display="none";b.onclick=null}
  t.style.display="flex";clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.style.display="none"},ms||(actLabel?8000:3500))}
 /* ===== Budget ===== */
-function catMonthSpent(c,ym){return data.filter(e=>String(e.date||"").startsWith(ym+"-")&&catOf(e)===c).reduce((s,e)=>s+Number(e.amount||0),0)}
+function catMonthSpent(c,ym){return data.filter(e=>String(e.date||"").startsWith(ym+"-")&&catOf(e)===c).reduce((s,e)=>s+numAmt(e),0)}
 function budgetCheck(c,date){const bd=Number(budgets[c]||0);if(!(bd>0))return;const ym=String(date||ld()).slice(0,7),sp=catMonthSpent(c,ym);
  if(sp>bd)setTimeout(()=>toast("⚠️ "+c+" budget தாண்டியது: "+money(sp)+" / "+money(bd)),300);else if(sp>=bd*0.8)setTimeout(()=>toast("🔔 "+c+": budget-ல் "+Math.round(sp*100/bd)+"% ஆகிவிட்டது"),300)}
+/* மாதாந்திர செலவு சேர்த்ததும் Budget சரிபார்ப்பு: பல category இருந்தால் ஒரே செய்தியில் */
+function recurBudget(rs){const ym=ld().slice(0,7),L=[];[...new Set(rs.map(r=>catOf(r)))].forEach(c=>{const bd=Number(budgets[c]||0);if(!(bd>0))return;const sp=catMonthSpent(c,ym);if(sp>bd)L.push("⚠️ "+c+" budget தாண்டியது: "+money(sp)+" / "+money(bd));else if(sp>=bd*0.8)L.push("🔔 "+c+": budget-ல் "+Math.round(sp*100/bd)+"% ஆகிவிட்டது")});if(L.length)setTimeout(()=>toast(L.join(" • "),null,null,L.length>1?8000:0),300)}
 let budAll=false;
 function renderBudget(){const row=c=>`<div class="budRow"><span>${emo[c]||"📦"} ${esc(c)}</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="₹ —" data-bud="${esc(c)}" value="${budgets[c]>0?budgets[c]:""}"></div>`;
  const set=CATS.filter(c=>budgets[c]>0),rest=CATS.filter(c=>!(budgets[c]>0));
@@ -692,7 +697,7 @@ $("ccList").onclick=ev=>{const be=ev.target.closest&&ev.target.closest("[data-cc
  ccats=ccats.filter(x=>x!==c);put(CKEY,ccats);const k=CATS.indexOf(c.name);if(k>=0)CATS.splice(k,1);delete emo[c.name];delete budgets[c.name];put(BUDKEY,budgets);
  data.forEach(e=>{if(e.category===c.name)e.category=guessCat(e.expense,e.notes)});rebuildCats();renderBudget();renderCC();save()};
 /* ===== WhatsApp month summary ===== */
-$("catShare").onclick=()=>{const ym=selYM||ymOf(new Date()),t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym+"-")).forEach(e=>{const c=catOf(e),n=Number(e.amount||0);t[c]=(t[c]||0)+n;tot+=n});
+$("catShare").onclick=()=>{const ym=selYM||ymOf(new Date()),t={};let tot=0;data.filter(e=>String(e.date||"").startsWith(ym+"-")).forEach(e=>{const c=catOf(e),n=numAmt(e);t[c]=(t[c]||0)+n;tot+=n});
  const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]);if(!rows.length){alert("அனுப்ப எதுவும் இல்லை.");return}
  const L=["🏠 Home Expense — "+ymLabel(ym,true),""];rows.forEach(([c,n])=>{const bd=Number(budgets[c]||0);L.push((emo[c]||"📦")+" "+c+": "+money(n)+(bd>0?" / "+money(bd)+(n>bd?" ⚠️":""):" ("+pcTxt(n,tot)+")"))});
  L.push("","💰 மொத்தம்: "+money(tot));const text=L.join("\n");
@@ -707,7 +712,7 @@ $("fPdf").onclick=async()=>{if(fBad()){if(!askSwap("fFrom","fTo"))return;frender
   <div style="font-size:14px;margin-bottom:14px">From: ${a?fmtDate(a):"Start"} &nbsp;&nbsp; To: ${b?fmtDate(b):"Today"}</div>
   <table style="border-collapse:collapse;margin-bottom:20px;font-size:14px"><tr><td style="padding:4px 18px 4px 0">💸 Given</td><td style="text-align:right;font-weight:700">${E(money(sm.given))}</td></tr><tr><td style="padding:4px 18px 4px 0">🛍️ Spent for her</td><td style="text-align:right;font-weight:700">${E(money(sm.spent))}</td></tr><tr><td style="padding:4px 18px 4px 0">↩️ Taken back</td><td style="text-align:right;font-weight:700">${E(money(sm.taken))}</td></tr><tr><td style="padding:6px 18px 4px 0;font-weight:800;border-top:1px solid #999">Net to Fathima</td><td style="text-align:right;font-weight:900;border-top:1px solid #999">${E(money(sm.net))}</td></tr></table>
   <table style="width:100%;border-collapse:collapse;table-layout:fixed"><thead><tr style="background:#0b1730;color:#f3d27a"><th style="${th};width:100px">Date</th><th style="${th};width:130px;text-align:left">Type</th><th style="${th};width:70px">Mode</th><th style="${th};text-align:left">Notes</th><th style="${th};width:110px;text-align:right">Amount</th></tr></thead>
-  <tbody>${rows.map(e=>{const ty=fType(e);return `<tr><td style="${td};text-align:center">${E(fmtDate(e.date))}</td><td style="${td}">${E(FT[ty].lb)}</td><td style="${td};text-align:center">${E(e.mode||"GPay")}</td><td style="${td}">${E(e.notes||"")}</td><td style="${td};text-align:right;white-space:nowrap">${ty==="taken"?"−":"+"}${Number(e.amount||0).toLocaleString("en-IN",{maximumFractionDigits:2})}</td></tr>`}).join("")}</tbody></table>`;
+  <tbody>${rows.map(e=>{const ty=fType(e);return `<tr><td style="${td};text-align:center">${E(fmtDate(e.date))}</td><td style="${td}">${E(FT[ty].lb)}</td><td style="${td};text-align:center">${E(e.mode||"GPay")}</td><td style="${td}">${E(e.notes||"")}</td><td style="${td};text-align:right;white-space:nowrap">${ty==="taken"?"−":"+"}${numAmt(e).toLocaleString("en-IN",{maximumFractionDigits:2})}</td></tr>`}).join("")}</tbody></table>`;
  await outputPDF(wrap,"Fathima-Ledger.pdf")};
 /* ===== Visits (ஊர் வருகை) ===== */
 const VGKEY="homeExpenseLedgerVisitGap";let visitGap=7,visitOpen=null,visitMore=false;try{const g=Number(localStorage.getItem(VGKEY));if([4,7,10,15].includes(g))visitGap=g}catch(e){}
@@ -718,7 +723,7 @@ const shortD=d=>{const[y,m,dd]=String(d).split("-").map(Number);return dd+" "+TA
 function getVisits(){const td=ld(),es=data.filter(e=>realDate(e.date)&&e.date<=td&&!isBad(e)).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const out=[];let cur=null;
  es.forEach(e=>{const dn=dayNo(e.date);if(!cur||dn-cur.lastN>visitGap){cur={from:e.date,to:e.date,lastN:dn,firstN:dn,total:0,count:0,cats:{}};out.push(cur)}
-  cur.to=e.date;cur.lastN=dn;const n=Number(e.amount||0);cur.total+=n;cur.count++;const c=catOf(e);cur.cats[c]=(cur.cats[c]||0)+n});
+  cur.to=e.date;cur.lastN=dn;const n=numAmt(e);cur.total+=n;cur.count++;const c=catOf(e);cur.cats[c]=(cur.cats[c]||0)+n});
  out.forEach(v=>{v.days=v.lastN-v.firstN+1;v.avg=v.total/v.days;v.id=v.from});return out.reverse()}
 function renderVisits(){const vs=getVisits(),box=$("visitList");$("visitPill").textContent=vs.length+" வருகை";
  if(!vs.length){box.innerHTML='<div class="empty" style="padding:12px">இன்னும் entries இல்லை.</div>';return}
