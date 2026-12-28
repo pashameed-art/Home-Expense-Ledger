@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Expense Ledger">
 <link rel="manifest" href="./manifest.json">
-<title>Home Expense Ledger V5.51</title>
+<title>Home Expense Ledger V5.52</title>
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#101828;--muted:#667085;--line:#e4e7ec;--soft:#eef2f7;--accent:#111827;--accent2:#243b64}
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ input:focus,select:focus{border-color:#7287ad;background:#fff;box-shadow:0 0 0 4
   input,select,.btn{height:47px}
 }
 
-/* V5.51 compact mobile layout */
+/* V5.52 compact mobile layout */
 html,body{width:100%;max-width:100%;overflow-x:hidden}
 main{width:100%;max-width:620px;margin:0 auto;padding:12px 10px 24px}
 .card{width:100%;padding:13px;margin-bottom:10px;border-radius:17px}
@@ -86,8 +86,8 @@ input,select,.btn{height:43px;font-size:14px;border-radius:11px}
   .item{gap:6px}.icon{width:32px;height:32px;flex-basis:32px;font-size:15px}
   .right{min-width:64px}.del,.edit{padding:5px;font-size:9px}
 }
-.tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}#printArea{display:none}@media print{body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff}body.printing #printArea{display:block!important}@page{size:A4;margin:10mm}}
-/* ===== V5.51 Navy + Gold Premium ===== */
+.tabs{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:14px 14px 0}.tab{flex:1;height:46px;border:0;border-radius:14px;background:#e6ebf3;color:#172033;font-size:15px;font-weight:850}.tab.on{background:linear-gradient(135deg,#111827,#263a5e);color:#fff;box-shadow:0 6px 14px #1118271a}#printArea{display:none}@media print{#printArea tr{break-inside:avoid;page-break-inside:avoid}#printArea thead{display:table-header-group}body.printing>*:not(#printArea){display:none!important}body.printing{background:#fff}body.printing #printArea{display:block!important}@page{size:A4;margin:10mm}}
+/* ===== V5.52 Navy + Gold Premium ===== */
 :root{--navy:#0b1730;--navy2:#1c3260;--gold:#c9962e;--gold2:#f3d27a;--goldsoft:#fbf4e2;--ink:#0f1b33;--muted:#6b768a;--line:#e7eaf1}
 body{background:#f3f5f9}
 header{background:radial-gradient(120% 90% at 100% 0%,#2a4478 0%,transparent 55%),linear-gradient(160deg,#081226 0%,#0f1f3f 60%,#17305e 100%);padding:16px 15px 18px;border-radius:0 0 28px 28px;box-shadow:0 14px 30px #0b173033;border-bottom:2px solid #c9962e55}
@@ -143,7 +143,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 </head>
 <body>
 <header>
-<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.51</div></div>
+<div class="top"><div><div class="brand">🏠 Home Expense Ledger</div><div class="sub">Simple • Private • Organized</div></div><div class="version">V5.52</div></div>
 <div class="hero"><div class="heroLbl" id="heroLbl">இந்த மாதம் செலவு</div><div class="heroAmt" id="monthExp">₹0</div>
 <div class="heroStats"><div class="hs"><span>இன்று</span><b id="todayExp">₹0</b></div><div class="hs"><span>👩 Fathima Net</span><b id="monthFathima">₹0</b></div><div class="hs"><span>Entries</span><b id="monthCount">0</b></div></div></div>
 </header>
@@ -221,7 +221,7 @@ input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9962e1f
 <div id="backupInfo" style="font-size:11px;color:var(--muted);margin-top:8px"></div><div class="btnrow"><button class="btn" id="delAllData" type="button" style="background:linear-gradient(135deg,#b91c1c,#7f1d1d)">🧹 எல்லா Data நீக்கு</button><button class="btn light" id="undoDel" type="button" style="display:none">↩️ Undo நீக்கம்</button></div>
 <input id="file" type="file" accept=".json,application/json" hidden><p style="font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px 0"><small>Backup before major updates. Data remains in this device browser storage. "எல்லா Data நீக்கு" தட்டினால் Expense மற்றும் Fathima பதிவுகள் எல்லாம் நீங்கும் (முதலில் Backup file download ஆகும், DELETE என்று type செய்ய வேண்டும்). தவறுதலாக நீக்கினால் "Undo நீக்கம்" மூலம் திரும்பப் பெறலாம்.</small></p></section>
 
-<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.51</div></div>
+<section class="card"><div class="head"><div class="title">🔄 App Update</div><div class="pill">V5.52</div></div>
 <div style="font-size:13px;color:var(--muted);margin-bottom:10px">புதிய version வரவில்லை என்றால் இதைத் தட்டுங்கள். உங்கள் data அழியாது.</div>
 <button class="btn light" type="button" onclick="appRefresh()">Update / Refresh App</button></section>
 </div>
@@ -378,12 +378,23 @@ function renderRecur(){
  let pend=0;
  b.innerHTML=rdata.map(r=>{const done=data.find(e=>e.recurId===r.id&&String(e.date||"").startsWith(ym));if(!done)pend++;
   return `<div class="item"><div class="icon">${emo[r.category]||"📦"}</div><div class="main"><div class="name">${esc(r.expense)}</div><div class="meta">${esc(r.category)}${r.notes?" • "+esc(r.notes):""}</div></div><div class="right"><div class="amt">${money(r.amount)}</div>${done?`<div style="font-size:10px;color:#067647;font-weight:800;margin-top:5px">✅ ${esc(fmtDate(done.date))}</div>`:`<button class="edit" type="button" data-ract="add" data-id="${esc(r.id)}" style="background:linear-gradient(135deg,#f6dc8c,#c9962e);color:#0b1730">+ இந்த மாதம்</button>`}<button class="edit" type="button" data-ract="edit" data-id="${esc(r.id)}">✏️</button><button class="del" type="button" data-ract="del" data-id="${esc(r.id)}">🗑️</button></div></div>`}).join("")+
-  (pend>1?`<button class="btn gold" type="button" data-ract="all">+ எல்லாம் சேர் (${pend})</button>`:"");
+  (pend>1?`<button class="btn gold" type="button" data-ract="all">+ எல்லாம் சேர் (${pend})</button>`:"")+recurMissHtml();
 }
+/* தவறிய மாதங்கள்: முதல் பதிவு முதல் கடந்த மாதம் வரை (அதிகபட்சம் 6 மாதம்) பதியாதவை. r.skip = "வேண்டாம்" என்றவை */
+function recurMissed(){
+ const now=new Date(),out=[];
+ rdata.forEach(r=>{const has=new Set(data.filter(e=>e.recurId===r.id).map(e=>String(e.date||"").slice(0,7)));if(!has.size)return;const first=[...has].sort()[0],sk=Array.isArray(r.skip)?r.skip:[];
+  for(let k=6;k>=1;k--){const ym=ymOf(new Date(now.getFullYear(),now.getMonth()-k,1));if(ym>first&&!has.has(ym)&&!sk.includes(ym))out.push({r,ym})}});
+ return out}
+function recurMissDate(r,ym){const l=data.filter(e=>e.recurId===r.id&&realDate(e.date)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0],[y,m]=ym.split("-").map(Number),dim=new Date(y,m,0).getDate(),d=l?+l.date.slice(8,10):1;return ym+"-"+String(Math.min(d,dim)).padStart(2,"0")}
+function recurMissHtml(){const l=recurMissed();if(!l.length)return "";
+ return '<div class="report" style="margin-top:10px"><div style="font-weight:800;color:#b42318">⚠️ தவறிய மாதங்கள் ('+l.length+')</div>'+l.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf0f4"><span style="font-size:13px"><b>${esc(x.r.expense)}</b><br>${esc(ymLabel(x.ym,true))} • ${money(x.r.amount)}</span><span style="display:flex;gap:6px"><button class="edit" type="button" data-ract="madd" data-ym="${x.ym}" data-id="${esc(x.r.id)}" style="width:auto;padding:0 12px;margin:0">+ சேர்</button><button class="del" type="button" data-ract="mskip" data-ym="${x.ym}" data-id="${esc(x.r.id)}" style="width:auto;padding:0 12px">வேண்டாம்</button></span></div>`).join("")+"</div>"}
 function addRecurNow(r){const n=Number(r.amount);if(!(n>0))return;data.push({id:newId(),date:ld(),category:r.category,expense:r.expense,amount:n,notes:r.notes||"",recurId:r.id})}
 $("recurList").onclick=ev=>{const t=ev.target.closest&&ev.target.closest("button[data-ract]");if(!t)return;const act=t.dataset.ract,ym=ymOf(new Date())+"-";
  if(act==="all"){const p=rdata.filter(r=>!data.some(e=>e.recurId===r.id&&String(e.date||"").startsWith(ym)));if(!p.length)return;if(!confirm(p.length+" மாதாந்திர செலவுகள் இன்றைய தேதியில் சேர்க்கவா?\nமொத்தம்: "+money(p.reduce((s,r)=>s+Number(r.amount||0),0))))return;p.forEach(addRecurNow);save();recurBudget(p);return}
  const r=rdata.find(v=>String(v.id)===String(t.dataset.id));if(!r)return;
+ if(act==="madd"){const dt=recurMissDate(r,t.dataset.ym);if(!confirm(r.expense+" — "+money(r.amount)+"\n"+fmtDate(dt)+" தேதியில் சேர்க்கவா?\n\n(தேதி, தொகை வேறு என்றால் சேர்த்த பிறகு Edit செய்யலாம்)"))return;data.push({id:newId(),date:dt,category:r.category,expense:r.expense,amount:Number(r.amount),notes:r.notes||"",recurId:r.id});save();return}
+ if(act==="mskip"){r.skip=[...(Array.isArray(r.skip)?r.skip:[]),t.dataset.ym];rsave();return}
  if(act==="add"){if(!confirm(r.expense+" — "+money(r.amount)+"\nஇன்றைய தேதியில் சேர்க்கவா?"))return;addRecurNow(r);save();recurBudget([r])}
  else if(act==="edit"){const a=prompt("\""+r.expense+"\" — புதிய மாதத் தொகை (₹):",String(r.amount));if(a===null)return;const n=amtOf(String(a).replace(/[₹,\s]/g,""));if(!(n>0)){alert("சரியான தொகை கொடுங்கள்.");return}
   const nm=prompt("பெயர் (மாற்ற வேண்டாம் என்றால் அப்படியே OK):",r.expense);if(nm!==null&&nm.trim())r.expense=nm.trim().slice(0,60);r.amount=n;rsave();toast("✅ மாதாந்திர item மாற்றப்பட்டது (இனி வரும் மாதங்களுக்கு)")}
@@ -484,7 +495,7 @@ $("pdf").onclick=async()=>{
  const wrap=document.createElement("div");
  wrap.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111827;padding:34px 34px 40px;box-sizing:border-box;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif;font-size:14px;line-height:1.45;";
  wrap.innerHTML=`
-   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.51</div>
+   <div style="font-size:25px;font-weight:800;margin-bottom:8px">Home Expense Ledger V5.52</div>
    <div style="font-size:14px;margin-bottom:8px">From: ${fmtPDFDate(a)} &nbsp;&nbsp; To: ${fmtPDFDate(b)}${cat?" &nbsp;&nbsp; Category: "+escPDF(cat):""}</div>
    <div style="font-size:17px;font-weight:800;margin-bottom:22px">Total Expense: ${moneyPDF(total)}</div>
    <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-family:'Noto Sans Tamil','Lohit Tamil','Nirmala UI',Arial,sans-serif">
@@ -493,6 +504,35 @@ $("pdf").onclick=async()=>{
    </table>`;
  await outputPDF(wrap,"Home-Expense-Report.pdf");
 };
+/* PDF பக்கப் பிரிப்பு: வரி நடுவில் அறுபடாமல் அடுத்த பக்கத்துக்கு நகர்த்து; தொடரும் Table-ல் தலைப்பை மீண்டும் வை.
+   host = பக்க அகலத்தில் வைக்கப்பட்ட பகுதி, PH = ஒரு பக்க உயரம், top/bot = மேல் கீழ் இடைவெளி */
+function pageFit(host,PH,top,bot){
+  const pos=e=>{const h=host.getBoundingClientRect().top,r=e.getBoundingClientRect();return[r.top-h,r.bottom-h]};
+  host.querySelectorAll('table').forEach(t=>{const r=t.rows[0];if(!r)return;const ws=[...r.cells].map(c=>c.getBoundingClientRect().width);
+    if([...r.cells].some(c=>c.colSpan>1))return;const g=document.createElement('colgroup');ws.forEach(w=>{const c=document.createElement('col');c.style.width=w+'px';g.appendChild(c)});t.insertBefore(g,t.firstChild);t.style.tableLayout='fixed'});
+  const push=(el,target)=>{const s=document.createElement('div');s.dataset.gap='1';s.style.height='0px';el.parentNode.insertBefore(s,el);for(let i=0;i<3;i++){const d=target-pos(el)[0];if(Math.abs(d)<0.5)break;s.style.height=Math.max(0,(parseFloat(s.style.height)||0)+d)+'px'}};
+  for(let g=0;g<400;g++){
+    const us=[];[...host.children].forEach(c=>{if(c.tagName==='STYLE'||c.dataset.gap)return;if(c.tagName==='TABLE')us.push(...c.rows);else us.push(c)});
+    let cut=false;
+    for(let i=0;i<us.length;i++){
+      const u=us[i],[t,b]=pos(u);if(b-t<1)continue;
+      const pg=Math.floor((t+0.5)/PH),lim=(pg+1)*PH-bot;let need=b;
+      const row=u.tagName==='TR',tb=row?u.closest('table'):null,ix=row?u.rowIndex:-1;
+      if(row&&ix===0&&tb.rows[1])need=pos(tb.rows[1])[1];
+      if(u.tagName==='H3'){const n=us[i+1];if(n)need=pos(n.tagName==='TR'&&us[i+2]&&us[i+2].closest&&us[i+2].closest('table')===n.closest('table')?us[i+2]:n)[1]}
+      if(need<=lim+0.5||t<=pg*PH+top+6)continue;
+      const target=(pg+1)*PH+top;
+      if(row&&ix>1){
+        const nt=tb.cloneNode(false),cg=tb.querySelector('colgroup');if(cg)nt.appendChild(cg.cloneNode(true));
+        if(tb.tHead)nt.appendChild(tb.tHead.cloneNode(true));
+        const nb=document.createElement('tbody');nt.appendChild(nb);[...tb.rows].slice(ix).forEach(r=>nb.appendChild(r));
+        tb.parentNode.insertBefore(nt,tb.nextSibling);push(nt,target);
+      }else push(row?tb:u,target);
+      cut=true;break;
+    }
+    if(!cut)break;
+  }
+}
 async function outputPDF(wrap,fname){
  const offline=!window.jspdf||!window.html2canvas;
  if(offline){
@@ -508,6 +548,7 @@ async function outputPDF(wrap,fname){
  try{
    try{await Promise.race([document.fonts.load('16px "Noto Sans Tamil"','தமிழ்'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
    await document.fonts.ready;
+   pageFit(wrap,Math.floor(1588*281/194)/2,24,16);
    const canvas=await html2canvas(wrap,{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false});
    const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
    const pageW=210,pageH=297,margin=8,usableW=pageW-margin*2;
@@ -533,7 +574,7 @@ function lastBackupInfo(){const own=tsOf(localStorage.getItem(BKEY)),spb=Math.ma
 function showBackupInfo(){const lb=lastBackupInfo();
  $("backupInfo").innerHTML=lb.t?"கடைசி Backup: <b>"+esc(new Date(lb.t).toLocaleString("en-IN"))+"</b> ("+esc(lb.src)+")":"⚠️ இதுவரை Backup எடுக்கவில்லை";
  let tr=null;try{tr=JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){}$("undoDel").style.display=tr?"":"none";}
-function backupBlob(){return new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.51",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata,categories:ccats,budgets},null,2)],{type:"application/json"})}
+function backupBlob(){return new Blob([JSON.stringify({app:"Home Expense Ledger",version:"5.52",exportedAt:new Date().toISOString(),entries:data,fathima:fdata,monthly:rdata,categories:ccats,budgets},null,2)],{type:"application/json"})}
 function markBackup(){try{localStorage.setItem(BKEY,new Date().toISOString())}catch(e){}showBackupInfo()}
 function doBackup(){const blob=backupBlob(),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="home-expense-backup-"+ld()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);markBackup()}
 $("backup").onclick=()=>{if(DG.okBackup())doBackup()};
